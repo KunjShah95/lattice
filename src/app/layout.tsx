@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Serif } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
@@ -13,44 +13,25 @@ import { site } from "@/lib/site";
 import { absolute } from "@/lib/seo";
 
 /**
- * IBM Plex: a typeface family designed for engineering and technical
- * documentation. Chosen over the Next.js default specifically because the
- * default is the single loudest "unbranded template" signal available.
- *
- * Weights and preloads are deliberately narrow. Every weight declared here is
- * a separate woff2 the reader downloads, and every family preloaded is
- * bandwidth taken from the HTML and CSS that gate first paint.
- *
- *   - Sans 400/500/600: 400 is body copy, 500 is labels, and 600 is used by
- *     `.prose-lattice h3` and `strong`. Next serves all three from one
- *     variable file, so this is a single 40 KB request.
- *   - Serif 500 only: serif is display type and appears exactly once per
- *     page, on an `h1` or `h2`, always at `font-medium`. 400 and 600 were
- *     never rendered by anything and cost two extra files (~30 KB).
- *   - Mono 400/500: 400 is inline `code` and the small caps labels, 500 is
- *     `.prose-lattice th`. Not preloaded: mono only ever sets 10–12px labels
- *     and code, where the `swap` fallback is invisible, and preloading it
- *     competed with the two faces that actually render the headline.
+ * Geist for everything that is read, Geist Mono for counts and labels, and
+ * one italic Instrument Serif word per headline as the editorial accent.
+ * The serif ships a single weight and is not preloaded: it only sets a word
+ * or two, where the swap fallback is invisible.
  */
-const plexSans = IBM_Plex_Sans({
-  variable: "--font-plex-sans",
+const geistSans = Geist({
+  variable: "--font-geist-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
 });
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
-  weight: ["400", "500"],
   preload: false,
 });
-/**
- * Serif is reserved for essays: it carries the long-form voice. Every other
- * heading is set in the sans (`font-display`), so it is not preloaded.
- */
-const plexSerif = IBM_Plex_Serif({
-  variable: "--font-plex-serif",
+const instrument = Instrument_Serif({
+  variable: "--font-instrument",
   subsets: ["latin"],
-  weight: ["500"],
+  weight: ["400"],
+  style: ["italic"],
   preload: false,
 });
 
@@ -140,8 +121,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbfbfa" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0b0c" },
+    { media: "(prefers-color-scheme: light)", color: "#f7f7fa" },
+    { media: "(prefers-color-scheme: dark)", color: "#07070c" },
   ],
 };
 
@@ -150,7 +131,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${plexSans.variable} ${plexMono.variable} ${plexSerif.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${instrument.variable} h-full antialiased`}
     >
       <head>
         {/* Applies the stored/system theme before first paint. */}

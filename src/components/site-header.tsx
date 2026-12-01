@@ -25,13 +25,13 @@ export function SiteHeader() {
     // `header-elevate` adds a shadow once content scrolls beneath the bar. It is
     // a scroll-driven CSS animation, so it costs the main thread nothing: the
     // compositor owns it, unlike the blur this replaced.
-    <header className="header-elevate sticky top-0 z-40 border-b border-border bg-bg pt-[env(safe-area-inset-top)]">
+    <header className="sticky top-0 z-40 px-3 pt-[calc(env(safe-area-inset-top)+0.75rem)] sm:px-5">
       {/* `relative` anchors the mobile drawer, which is absolutely
           positioned at top-full of this bar. */}
-      <div className="page-shell relative flex h-16 items-center gap-3 sm:gap-5">
+      <div className="header-pill relative mx-auto flex h-14 w-full max-w-[64rem] items-center gap-3 rounded-[var(--r-pill)] px-3 sm:gap-5 sm:px-4">
         <Link
           href="/"
-          className="press group -ml-1.5 shrink-0 rounded-[var(--r-control)] px-1.5 py-1 text-[17px] hover:bg-bg-sunken"
+          className="press group shrink-0 rounded-[var(--r-pill)] px-2 py-1 text-[16px]"
         >
           <Logo />
         </Link>
@@ -55,7 +55,7 @@ export function SiteHeader() {
               the mobile drawer, where there is room for it at full width. */}
           <Link
             href="/review"
-            className="btn-ink group ml-1 hidden h-10 items-center gap-1.5 rounded-[var(--r-control)] px-3.5 text-[14px] font-medium sm:inline-flex"
+            className="btn-glow group ml-1 hidden h-9 items-center gap-1.5 px-4 text-[14px] font-medium sm:inline-flex"
           >
             Get a review
             <span aria-hidden="true" className="nudge">→</span>
@@ -68,7 +68,7 @@ export function SiteHeader() {
           absent where scroll timelines are unsupported rather than janky. */}
       <span
         aria-hidden="true"
-        className="scroll-progress pointer-events-none absolute inset-x-0 -bottom-px h-px bg-accent/70"
+        className="scroll-progress pointer-events-none absolute inset-x-8 bottom-0 h-px bg-accent/70"
       />
     </header>
   );

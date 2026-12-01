@@ -68,21 +68,13 @@ export function DesktopNav() {
           key={l.href}
           href={l.href}
           aria-current={isActive(l.href) ? "page" : undefined}
-          className={`press group relative rounded-[var(--r-control)] px-3 py-2 text-[14px] transition-colors ${
+          className={`press group relative rounded-[var(--r-pill)] px-3.5 py-2 text-[14px] transition-colors ${
             isActive(l.href)
-              ? "text-fg"
+              ? "bg-bg-sunken text-fg"
               : "text-fg-muted hover:bg-bg-sunken hover:text-fg"
           }`}
         >
           {l.label}
-          <span
-            aria-hidden="true"
-            className={`absolute inset-x-3 bottom-0.5 h-[2px] origin-left rounded-full transition-transform duration-300 ease-[var(--ease-out)] ${
-              isActive(l.href)
-                ? "scale-x-100 bg-accent"
-                : "scale-x-0 bg-border-strong group-hover:scale-x-100"
-            }`}
-          />
         </Link>
       ))}
 
@@ -92,7 +84,7 @@ export function DesktopNav() {
           onClick={() => setMoreOpen((v) => !v)}
           aria-expanded={moreOpen}
           aria-controls="more-menu"
-          className={`press flex items-center gap-1.5 rounded-[var(--r-control)] px-3 py-2 text-[14px] transition-colors ${
+          className={`press flex items-center gap-1.5 rounded-[var(--r-pill)] px-3.5 py-2 text-[14px] transition-colors ${
             secondaryActive ? "text-fg" : "text-fg-muted hover:bg-bg-sunken hover:text-fg"
           }`}
         >

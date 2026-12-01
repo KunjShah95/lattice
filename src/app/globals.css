@@ -9,20 +9,21 @@
    these so the light/dark pair stays in lockstep.
    ------------------------------------------------------------------ */
 :root {
-  --bg: #fbfbfa;
+  --bg: #f7f7fa;
   --bg-elevated: #ffffff;
-  --bg-sunken: #f4f4f2;
-  --fg: #16161a;
+  --bg-sunken: #eeeef4;
+  --fg: #0c0c14;
   /* Both muted tokens were below 4.5:1. Hierarchy is now carried by size
      and tracking as well as tone, so the quiet tokens can be readable:
      ~7:1 for muted, ~5.7:1 for subtle on the page background. */
-  --fg-muted: #55555f;
-  --fg-subtle: #63636c;
-  --border: #e4e4e0;
-  --border-strong: #d0d0ca;
-  --accent: oklch(0.56 0.19 32);
+  --fg-muted: #4a4a5c;
+  --fg-subtle: #5d5d70;
+  --border: #e2e2ea;
+  --border-strong: #cbcbd8;
+  --accent: oklch(0.52 0.23 285);
+  --accent-2: oklch(0.58 0.15 215);
   --accent-fg: #ffffff;
-  --selection: #f7ddd2;
+  --selection: #dcd6fb;
 
   /* --- Radii ---------------------------------------------------------
      One scale with one meaning each. A control is 10px, a card is 16px,
@@ -73,8 +74,6 @@
   --layer-8: oklch(0.52 0.11 254);
   --layer-9: oklch(0.48 0.13 270);
 
-  /* Engineering-paper grid. Reads as a drafting surface, not a glow. */
-  --grid: oklch(0.16 0 0 / 0.045);
 
   /* --- Motion -------------------------------------------------------
      Two curves, three durations. Everything that moves on the site picks
@@ -118,17 +117,18 @@
 }
 
 .dark {
-  --bg: #0b0b0c;
-  --bg-elevated: #131316;
-  --bg-sunken: #08080a;
-  --fg: #ededf0;
-  --fg-muted: #b6b6bf;
-  --fg-subtle: #9a9aa4;
-  --border: #232327;
-  --border-strong: #36363c;
-  --accent: oklch(0.72 0.17 34);
-  --accent-fg: #0b0b0c;
-  --selection: #4a2418;
+  --bg: #07070c;
+  --bg-elevated: #0e0e16;
+  --bg-sunken: #05050a;
+  --fg: #f5f5fa;
+  --fg-muted: #b8b8c8;
+  --fg-subtle: #9696aa;
+  --border: #1f1f2c;
+  --border-strong: #33334a;
+  --accent: oklch(0.76 0.15 290);
+  --accent-2: oklch(0.82 0.12 205);
+  --accent-fg: #07070c;
+  --selection: #3a2f73;
 
   --band-compute: oklch(0.75 0.13 72);
   --band-state:    oklch(0.75 0.10 143);
@@ -143,8 +143,6 @@
   --layer-7: oklch(0.72 0.10 212);
   --layer-8: oklch(0.69 0.11 254);
   --layer-9: oklch(0.76 0.13 270);
-
-  --grid: oklch(1 0 0 / 0.04);
 
   /* In the dark the drop shadow does almost nothing; the edge light does
      the work instead, so elevation reads as a raised lip, not a glow. */
@@ -177,16 +175,17 @@
   --color-border-strong: var(--border-strong);
   --color-accent: var(--accent);
   --color-accent-fg: var(--accent-fg);
+  --color-accent-2: var(--accent-2);
   --color-band-compute: var(--band-compute);
   --color-band-state: var(--band-state);
   --color-band-control: var(--band-control);
 
-  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, "SF Mono", monospace;
-  --font-serif: var(--font-plex-serif), ui-serif, Georgia, serif;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
   /* Headings on the conversion pages. Sans, set tight; the serif belongs to
      long-form reading. Kept so the marketing block below can resolve it. */
-  --font-display: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -212,31 +211,18 @@
     letter-spacing: -0.002em;
   }
 
-  /* Drafting grid rather than a soft glow — the page should read as a working
-     surface with structure, not a marketing backdrop.
-
-     Painted on a fixed pseudo-element rather than on `body` with
-     `background-attachment: fixed`. The two are visually identical, but not
-     computationally: a fixed attachment on the scrolling body has to be
-     re-rastered against the viewport on every scroll frame, and that raster
-     work runs on the main thread — the same thread INP is measured on. A
-     `position: fixed` element is promoted to its own composited layer,
-     rastered once, and re-used as the page scrolls, so the grid goes from a
-     per-frame cost to a one-off.
-
-     `z-index: -1` sits it behind the content (body's own background has
-     propagated to the canvas, which paints beneath everything regardless) and
-     `pointer-events: none` keeps it from ever intercepting a click. */
+  /* Ambient light instead of a ruled surface: two soft, blurred colour
+     pools pinned to the viewport. Painted once on a fixed, composited
+     layer, so scrolling never re-rasters it. No lines, no tiles. */
   body::before {
     content: "";
     position: fixed;
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background-image:
-      linear-gradient(to right, var(--grid) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-    background-size: 56px 56px;
+    background:
+      radial-gradient(60rem 38rem at 12% -8%, color-mix(in oklch, var(--accent) 16%, transparent), transparent 70%),
+      radial-gradient(46rem 32rem at 100% 8%, color-mix(in oklch, var(--accent-2) 11%, transparent), transparent 70%);
   }
 
   ::selection {
@@ -354,23 +340,15 @@
 
   /* Sits in the stack. */
   .hatch-stack::after {
-    background-image: repeating-linear-gradient(
-      to right,
-      currentColor 0 1px,
-      transparent 1px 7px
-    );
+    background-image: linear-gradient(90deg, currentColor, transparent 85%);
     opacity: 0.1;
   }
 
   /* Spans the stack — dashed, the way a section line is dashed when it
      indicates something that is not part of the material. */
   .hatch-span::after {
-    background-image: repeating-linear-gradient(
-      to right,
-      currentColor 0 3px,
-      transparent 3px 7px
-    );
-    opacity: 0.14;
+    background-image: linear-gradient(90deg, transparent, currentColor 50%, transparent);
+    opacity: 0.1;
   }
 
   /* --- Elevation ------------------------------------------------------ */
@@ -386,55 +364,35 @@
     box-shadow: var(--shadow-float);
   }
 
-  /* --- Crop marks -----------------------------------------------------
-     The print-shop registration corners that tell a pressman where a sheet
-     is trimmed. On hover they close in on the element, so the interactive
-     surface is "selected" the way a draughtsman would mark it — a drafting
-     convention doing the job a generic glow or lift usually does.
-
-     Eight one-pixel gradients on a single pseudo-element: two strokes per
-     corner. `--crop` is the tick length and `--crop-inset` how far outside
-     the box they sit; rows inside an `overflow: hidden` frame pass a
-     positive inset so the marks are not clipped. Uses `::before` because
-     `.hatch` already owns `::after`. */
+  /* --- Hover ring -----------------------------------------------------
+     The old registration corners are gone. An interactive surface now
+     answers the cursor with a luminous 1px ring that fades in around it,
+     the way a lit edge would. Kept under the `.crop` name so every card
+     that opted in keeps working. */
   .crop {
-    --crop: 7px;
-    --crop-inset: -3px;
-    --crop-color: var(--fg-subtle);
+    --crop-inset: 0px;
     position: relative;
   }
 
   .crop::before {
     content: "";
     position: absolute;
-    inset: calc(var(--crop-inset) - 3px);
+    inset: 0;
+    border-radius: inherit;
     pointer-events: none;
     opacity: 0;
-    color: var(--crop-color);
-    background:
-      linear-gradient(currentColor, currentColor) top left / var(--crop) 1px no-repeat,
-      linear-gradient(currentColor, currentColor) top left / 1px var(--crop) no-repeat,
-      linear-gradient(currentColor, currentColor) top right / var(--crop) 1px no-repeat,
-      linear-gradient(currentColor, currentColor) top right / 1px var(--crop) no-repeat,
-      linear-gradient(currentColor, currentColor) bottom left / var(--crop) 1px no-repeat,
-      linear-gradient(currentColor, currentColor) bottom left / 1px var(--crop) no-repeat,
-      linear-gradient(currentColor, currentColor) bottom right / var(--crop) 1px no-repeat,
-      linear-gradient(currentColor, currentColor) bottom right / 1px var(--crop) no-repeat;
-    transition:
-      opacity var(--dur) var(--ease-out),
-      inset var(--dur) var(--ease-out);
+    padding: 1px;
+    background: linear-gradient(135deg, var(--accent), transparent 45%, var(--accent-2));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    transition: opacity var(--dur) var(--ease-out);
   }
 
   .crop:hover::before,
-  .crop:focus-visible::before {
-    opacity: 1;
-    inset: var(--crop-inset);
-  }
-
-  /* Always-on variant, for frames that are a drawing rather than a control. */
+  .crop:focus-visible::before,
   .crop-static::before {
     opacity: 0.9;
-    inset: var(--crop-inset);
   }
 
   /* --- Drawn underline ------------------------------------------------
@@ -761,6 +719,7 @@
     isolation: isolate;
     background: var(--fg);
     color: var(--bg);
+    border-radius: var(--r-pill);
     box-shadow:
       var(--edge-highlight),
       0 0 0 1px var(--fg),
@@ -788,6 +747,7 @@
 
   /* Secondary: paper rather than ink. */
   .btn-paper {
+    border-radius: var(--r-pill);
     background: var(--bg-elevated);
     color: var(--fg);
     box-shadow: var(--shadow-ink);
@@ -804,6 +764,43 @@
 
   .btn-paper:active {
     transform: translateY(0) scale(0.975);
+    transition-duration: 60ms;
+  }
+
+  /* The floating nav capsule. Translucent without a backdrop blur (the
+     blur costs a full re-composite on every scroll frame), edged by a
+     hairline and a faint top highlight. */
+  .header-pill {
+    background: color-mix(in oklch, var(--bg-elevated) 88%, transparent);
+    box-shadow: var(--shadow-float);
+  }
+
+  /* Primary action: a lit accent pill. */
+  .btn-glow {
+    position: relative;
+    isolation: isolate;
+    border-radius: var(--r-pill);
+    background: linear-gradient(120deg, var(--accent), var(--accent-2));
+    color: var(--accent-fg);
+    box-shadow:
+      inset 0 1px 0 oklch(1 0 0 / 0.35),
+      0 0 0 1px color-mix(in oklch, var(--accent) 60%, transparent),
+      0 8px 24px -8px color-mix(in oklch, var(--accent) 70%, transparent);
+    transition:
+      transform var(--dur-fast) var(--ease-spring),
+      box-shadow var(--dur) var(--ease-out);
+  }
+
+  .btn-glow:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 oklch(1 0 0 / 0.4),
+      0 0 0 1px color-mix(in oklch, var(--accent) 80%, transparent),
+      0 12px 32px -6px color-mix(in oklch, var(--accent) 85%, transparent);
+  }
+
+  .btn-glow:active {
+    transform: scale(0.97);
     transition-duration: 60ms;
   }
 
@@ -886,38 +883,55 @@
      smaller than 12px anywhere, at any breakpoint.
      ------------------------------------------------------------------ */
   .t-display {
-    font-family: var(--font-plex-serif), ui-serif, Georgia, serif;
-    font-size: clamp(2.5rem, 5.4vw, 3.6rem);
-    font-weight: 500;
-    line-height: 1.02;
-    letter-spacing: -0.03em;
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: clamp(2.5rem, 4.7vw, 3.6rem);
+    font-weight: 600;
+    line-height: 0.98;
+    letter-spacing: -0.045em;
     text-wrap: balance;
   }
 
   .t-h1 {
-    font-family: var(--font-plex-serif), ui-serif, Georgia, serif;
-    font-size: clamp(2.1rem, 3.9vw, 2.9rem);
-    font-weight: 500;
-    line-height: 1.08;
-    letter-spacing: -0.025em;
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: clamp(2.2rem, 4.4vw, 3.25rem);
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.04em;
     text-wrap: balance;
   }
 
   .t-h2 {
-    font-family: var(--font-plex-serif), ui-serif, Georgia, serif;
-    font-size: clamp(1.6rem, 2.5vw, 2rem);
-    font-weight: 500;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: clamp(1.75rem, 3vw, 2.4rem);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
     text-wrap: balance;
   }
 
   .t-h3 {
-    font-family: var(--font-plex-serif), ui-serif, Georgia, serif;
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
     font-size: 1.375rem;
-    font-weight: 500;
-    line-height: 1.25;
-    letter-spacing: -0.012em;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+
+  /* The one editorial flourish: a single word set in italic serif inside
+     a sans headline. Used once per heading, never for a whole line. */
+  .serif-accent {
+    font-family: var(--font-instrument), ui-serif, Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  /* Gradient ink for the key word of a hero. */
+  .text-glow {
+    background: linear-gradient(100deg, var(--accent) 10%, var(--accent-2) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
   /* Secondary section heading: smaller than a page title, larger than a
@@ -959,7 +973,7 @@
      but at 12px with a normal-ish tracking it reads as a signpost rather
      than as microprint. */
   .t-label {
-    font-family: var(--font-plex-mono), ui-monospace, monospace;
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
     font-size: var(--t-label);
     font-weight: 500;
     line-height: 1.3;
@@ -1112,11 +1126,11 @@
   .prose-lattice h2 {
     margin-top: 2.4em;
     margin-bottom: -0.35em;
-    font-family: var(--font-plex-serif), ui-serif, Georgia, serif;
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
     font-size: 1.5em;
-    font-weight: 500;
-    line-height: 1.2;
-    letter-spacing: -0.015em;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
     color: var(--fg);
   }
 
@@ -1167,7 +1181,7 @@
   }
 
   .prose-lattice code {
-    font-family: var(--font-plex-mono), ui-monospace, monospace;
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
     font-size: 0.855em;
     background: var(--bg-sunken);
     border: 1px solid var(--border);
@@ -1221,7 +1235,7 @@
   }
 
   .prose-lattice th {
-    font-family: var(--font-plex-mono), ui-monospace, monospace;
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
     font-size: 0.82em;
     font-weight: 500;
     text-transform: uppercase;
@@ -1295,16 +1309,17 @@
   .hero-head::before {
     background: radial-gradient(
       ellipse 55% 48% at var(--hero-x, 30%) 50%,
-      color-mix(in oklch, var(--wash, var(--accent)) 12%, transparent),
+      color-mix(in oklch, var(--wash, var(--accent)) 16%, transparent),
       transparent 100%
     );
   }
 
   .hero-head::after {
-    background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
-    background-size: 18px 18px;
-    opacity: 0.55;
-    mask-image: radial-gradient(ellipse 50% 45% at var(--hero-x, 30%) 50%, #000 15%, transparent 100%);
+    background: radial-gradient(
+      ellipse 40% 55% at calc(var(--hero-x, 30%) + 22%) 20%,
+      color-mix(in oklch, var(--accent-2) 10%, transparent),
+      transparent 100%
+    );
   }
 
   .hero-head.text-center {
@@ -1322,7 +1337,62 @@
     background: var(--bg-elevated);
     box-shadow: var(--shadow-ink);
     padding: 0.25rem 0.75rem;
-    font-size: 10.5px;
+    font-size: var(--t-label);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Redesign surfaces: spotlight beam, glass frame, bento, CTA sheet.
+   ------------------------------------------------------------------ */
+@layer components {
+  /* A cone of light falling from above the headline, Aceternity-style.
+     Two blurred ellipses, rotated either way, clipped by the section. */
+  .spot-beam {
+    position: absolute;
+    inset: -6rem -2rem auto -2rem;
+    height: 34rem;
+    pointer-events: none;
+    z-index: -1;
+    background:
+      conic-gradient(from 168deg at 50% -10%, transparent 0deg, color-mix(in oklch, var(--accent) 26%, transparent) 14deg, transparent 32deg),
+      conic-gradient(from 190deg at 50% -10%, transparent 0deg, color-mix(in oklch, var(--accent-2) 20%, transparent) 12deg, transparent 28deg);
+    mask-image: linear-gradient(to bottom, #000 20%, transparent 100%);
+    filter: blur(24px);
+  }
+
+  .glass-frame {
+    position: relative;
+    border-radius: var(--r-sheet);
+    border: 1px solid var(--border-strong);
+    background: linear-gradient(180deg, color-mix(in oklch, var(--bg-elevated) 92%, transparent), var(--bg-elevated));
+    padding: 0.5rem;
+    box-shadow: var(--shadow-float);
+  }
+
+  /* Bento: one wide lead tile, the rest even. Collapses to one column. */
+  .bento {
+    display: grid;
+    gap: 0.875rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 640px) {
+    .bento { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (min-width: 1024px) {
+    .bento { grid-template-columns: repeat(6, 1fr); }
+    .bento > li { grid-column: span 2; }
+    .bento > li:nth-child(1) { grid-column: span 4; }
+    .bento > li:nth-child(1) a { min-height: 14rem; }
+    .bento > li:nth-child(1) a span:last-child span:first-child { font-size: 1.75rem; line-height: 1.15; }
+  }
+
+  .cta-sheet {
+    background:
+      radial-gradient(ellipse 60% 80% at 50% 0%, color-mix(in oklch, var(--accent) 24%, transparent), transparent 70%),
+      radial-gradient(ellipse 40% 60% at 90% 100%, color-mix(in oklch, var(--accent-2) 16%, transparent), transparent 70%),
+      var(--bg-elevated);
   }
 }
 
