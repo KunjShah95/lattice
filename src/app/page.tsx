@@ -3,7 +3,6 @@ import { CategorySection } from "@/components/category-section";
 import { AskAi } from "@/components/ask-ai";
 import { QuickAnswers, RulesOfThumb } from "@/components/page-guidance";
 import { PAGE_GUIDANCE } from "@/lib/guidance";
-import { ProductHuntBadge } from "@/components/product-hunt-badge";
 import { StackDiagram } from "@/components/stack-diagram";
 import { HeroBuilder, HeroPicker } from "@/components/hero-builder";
 import { HERO_VOLUME_LABEL, heroStacks } from "@/lib/hero-stacks";
@@ -312,7 +311,6 @@ export default function HomePage() {
               >
                 Suggest a tool
               </a>
-              <ProductHuntBadge />
             </div>
           </div>
         </div>
