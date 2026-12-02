@@ -152,7 +152,7 @@ export function HeroPicker({ volume, browse }: { volume: string; browse: ReactNo
       <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
         <Link
           href={active ? active.href : "/stack-builder"}
-          className="btn-ink group inline-flex h-12 items-center justify-center gap-2 rounded-[var(--r-control)] px-5 text-[16px] font-medium"
+          className="btn-glow group inline-flex h-12 items-center justify-center gap-2 px-6 text-[16px] font-medium"
         >
           {active ? "Tune this stack" : "Build my stack"}
           <Arrow />
