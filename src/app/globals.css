@@ -1333,10 +1333,6 @@
     align-items: center;
     gap: 0.5rem;
     max-width: 100%;
-    border-radius: 9999px;
-    background: var(--bg-elevated);
-    box-shadow: var(--shadow-ink);
-    padding: 0.25rem 0.75rem;
     font-size: var(--t-label);
   }
 }

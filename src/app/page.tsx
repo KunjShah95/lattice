@@ -68,7 +68,7 @@ export default function HomePage() {
         <HeroBuilder stacks={heroStacks}>
           <div className="relative grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14">
             <div className="min-w-0 lg:sticky lg:top-28 lg:self-start">
-              <p className="hero-pill border-beam t-label !text-fg-muted">
+              <p className="hero-pill t-label">
                 <span aria-hidden="true" className="pulse-dot h-1.5 w-1.5 rounded-full bg-band-state" />
                 {toolCount} tools · nine layers · checked this quarter
               </p>
