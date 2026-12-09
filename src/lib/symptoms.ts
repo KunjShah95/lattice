@@ -63,9 +63,9 @@ export const symptoms: Symptom[] = [
     label: "Too slow",
     title: "Why is my LLM app slow?",
     description:
-      "A layer-by-layer checklist for LLM latency: where the time usually goes, which check to run first, and which tools help, or do not, at each step.",
+      "A step-by-step checklist for a slow AI app: where the time usually goes, what to check first, and which tools can help.",
     answer:
-      "Most LLM latency comes from output length and sequential calls, not the model server. Trace one slow request end to end, count the tokens it generates, and look for calls that could run in parallel. Cache repeats and stream the response. Only tune or replace the serving runtime once a trace shows the time is actually spent inside it.",
+      "Most of the delay comes from long answers and calls that run one after another, not from the model server. Trace one slow request from start to finish, count how many words the model writes, and look for steps that could run at the same time. Cache repeated requests and stream the answer. Change the server only if the trace shows the time is spent there.",
     checks: [
       {
         layer: 9,
@@ -112,9 +112,9 @@ export const symptoms: Symptom[] = [
     label: "Too expensive",
     title: "Why is my LLM bill so high?",
     description:
-      "Where LLM spend usually concentrates, the order to cut it in, and which tools help at each layer: with the trade-off each cut makes against quality.",
+      "Where AI costs usually come from, the order to cut them in, and how each cut can affect answer quality.",
     answer:
-      "LLM spend is rarely spread evenly: a few features, long prompts or silent retries usually dominate it. Attribute cost per request and feature first. Then shorten prompts and outputs, cache repeats, and route easy queries to cheaper models: with an eval confirming quality held. Self-host only when sustained utilisation makes GPU-hours cheaper than tokens.",
+      "A few features, long prompts or hidden retries usually cause most of the bill. First track cost for each request and feature. Then shorten prompts and answers, cache repeated requests, and send easy questions to cheaper models, checking with tests that quality holds. Run your own GPUs only when they stay busy enough to cost less than paying per token.",
     checks: [
       {
         layer: 9,
@@ -161,9 +161,9 @@ export const symptoms: Symptom[] = [
     label: "Wrong answers",
     title: "Why does my LLM give wrong answers?",
     description:
-      "Diagnose wrong LLM answers by layer: retrieval, prompt or weights. The check to run first, what each fix needs, and why fine-tuning comes last.",
+      "Find out why your AI gives wrong answers: missing information, a weak prompt or the model itself. Check in this order.",
     answer:
-      "First establish whether the right fact ever reached the model. If it did not, the problem is retrieval or parsing, and no prompt will fix it. If it did and the answer is still wrong, fix the prompt and examples before considering fine-tuning. Either way, collect the failing cases into an eval set first, so you can tell when it is actually fixed.",
+      "First check whether the right fact ever reached the model. If it did not, the problem is in search or document reading, and no prompt will fix it. If it did and the answer is still wrong, improve the prompt and examples before you consider retraining the model. Either way, collect the wrong answers into a test set first, so you can tell when it is fixed.",
     checks: [
       {
         layer: 9,
@@ -210,9 +210,9 @@ export const symptoms: Symptom[] = [
     label: "Agent keeps failing",
     title: "Why does my AI agent keep failing?",
     description:
-      "Why AI agents fail in production (timeouts, lost state, unvalidated tool calls), and the layer-by-layer order to make one reliable.",
+      "Why AI agents fail in real use, such as timeouts, lost progress and bad tool calls, and the order to make one reliable.",
     answer:
-      "Agents usually fail at the seams rather than in the model: a tool call times out, a step is retried without being idempotent, or a long run dies with the process that hosted it. Trace every step, validate tool inputs and outputs against schemas, and run the loop on a durable host so steps survive crashes. Narrow the agent's tools before adding instructions.",
+      "Agents usually fail between steps, not inside the model. A tool call times out, a retried step runs twice, or a long task dies with the server it ran on. Record every step, check tool inputs and outputs against a fixed format, and run the agent somewhere that survives crashes. Give the agent fewer tools before you write more instructions.",
     checks: [
       {
         layer: 9,
@@ -259,9 +259,9 @@ export const symptoms: Symptom[] = [
     label: "Can't tell if it improved",
     title: "How do I know if my LLM changes actually helped?",
     description:
-      "How to measure whether a prompt, model or retrieval change improved an LLM app: build an eval set from real failures, score it, and gate changes on it.",
+      "How to tell whether a change to your prompt, model or search actually helped: build a test set from real failures and score it.",
     answer:
-      "You need an eval set: real inputs from production with a way to score each output. Start from failures you have actually seen, score them with code checks where possible and a model grader where not, and run the set on every prompt, model or retrieval change. Traces show what happened; only evals show whether it got better.",
+      "You need a test set: real questions from your users, each with a way to score the answer. Start with failures you have actually seen. Score them with simple code checks where you can, and a second AI model where you cannot. Run the set on every change. Traces show what happened, but only tests show whether things got better.",
     checks: [
       {
         layer: 9,
@@ -302,9 +302,9 @@ export const symptoms: Symptom[] = [
     label: "RAG hallucinations",
     title: "Why does my RAG system hallucinate?",
     description:
-      "Why RAG apps invent facts: thin retrieval, bad chunks, or prompts that allow guessing, and the layer-by-layer order to fix it with the right tools.",
+      "Why AI apps that search your documents still make things up, and the order to fix it: search quality, document splitting, then prompts.",
     answer:
-      "RAG hallucinations usually mean the model answered without support in the retrieved text, or the chunks looked relevant but were not. Log retrieval for each failure, fix ranking and chunking before swapping models, and require citations or abstention when context is thin. Build a small eval of questions where every answer must stay inside the passages you retrieved.",
+      "These mistakes usually mean the model answered without support in the text it found, or the text looked relevant but was not. Log what was found for each wrong answer. Fix ranking and document splitting before you switch models. Make the model cite its sources or say it does not know. Build a small test where every answer must stay inside the passages found.",
     checks: [
       {
         layer: 9,
@@ -351,9 +351,9 @@ export const symptoms: Symptom[] = [
     label: "PII in logs",
     title: "How do I stop PII showing up in LLM traces and prompts?",
     description:
-      "Why customer data ends up in observability tools and prompt stores, and the order to fix it: redact before log, gate at the gateway, validate outputs, then prove it with tests.",
+      "Why customer data ends up in logs and saved prompts, and how to stop it: remove it before logging, set rules at the gateway, then test.",
     answer:
-      "PII in traces is almost always a logging choice, not a model bug. Redact or block before text hits your observability vendor, enforce the same policy at the gateway for every provider, and add output validators for fields that must never leave the system. Then sample production traces in an eval that fails when known patterns appear.",
+      "Personal data in logs is almost always a logging choice, not a model fault. Remove or block it before the text reaches your logging tool, apply the same rules at the gateway for every provider, and check outputs for fields that must never leave your system. Then test samples of real traffic with a check that fails when known patterns appear.",
     checks: [
       {
         layer: 2,
