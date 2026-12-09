@@ -69,13 +69,12 @@ export default function ContactPage() {
       />
       <InfoPageLayout
       breadcrumb="Contact"
-      eyebrow="Contact · humans and agents"
-      title="Reach the maintainers."
+      eyebrow="Contact"
+      title="Contact us"
       lede={
         <>
-          Questions about an entry, a broken link, or how something is classified
-          belong on the public record, not in a private inbox that nobody else can
-          verify.
+          Questions about a tool, a broken link or a wrong detail? Send them
+          here and we will reply.
         </>
       }
     >

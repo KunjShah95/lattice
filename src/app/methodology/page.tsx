@@ -103,8 +103,8 @@ export default function MethodologyPage() {
 
       <InfoPageHeader
         breadcrumb="Methodology"
-        eyebrow={<>Methodology · v1 · dataset as of {AS_OF}</>}
-        title="How this index is compiled, and where it is wrong."
+        eyebrow={<>How it works · updated {AS_OF}</>}
+        title="How the list is made"
         lede={
           <>
             {toolCount} tools across {categories.length} sections,{" "}
@@ -144,7 +144,7 @@ export default function MethodologyPage() {
       </Section>
 
       {/* ------------------------------------------------------------ 2 */}
-      <Section n="02" title="Why the order is the point">
+      <Section n="02" title="Why the order matters">
         <p className="editorial-justify">
           Sections are ordered as a dependency chain, layer 1 being the substrate
           everything else runs on. You cannot tune weights before you serve them.
@@ -209,7 +209,7 @@ export default function MethodologyPage() {
       </Section>
 
       {/* ------------------------------------------------------------ 3 */}
-      <Section n="03" title="The use-when / skip-when pair">
+      <Section n="03" title="Use it / skip it">
         <p className="editorial-justify">
           Every tool carries two sentences, and the second is the one that
           matters. Not a rating, not a star count, not a score out of ten — a
@@ -229,7 +229,7 @@ export default function MethodologyPage() {
       </Section>
 
       {/* ------------------------------------------------------------ 4 */}
-      <Section n="04" title="The build fails when data goes stale">
+      <Section n="04" title="Old facts are blocked">
         <p className="editorial-justify">
           Licence, cost and deployment facts rot, and a confident stale figure is
           worse than an absent one — it changes architecture. So this index is

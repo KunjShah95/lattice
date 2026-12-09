@@ -61,15 +61,14 @@ export default function BlogIndexPage() {
 
       <header>
         <p className="t-label">
-          {posts.length} essays
+          Articles
         </p>
         <h1 className="mt-4 t-h1">
-          Notes on building AI systems that hold up.
+          Articles on building AI systems
         </h1>
         <p className="measure mt-4 text-[17px] leading-relaxed text-fg-muted">
-          The index tells you what exists. These essays cover the decisions
-          behind it — what to reach for first, what looks like an optimisation
-          and is actually a rewrite, and where the failure modes live.
+          Short guides on what to choose first, what to avoid, and where
+          things usually go wrong.
         </p>
       </header>
 
