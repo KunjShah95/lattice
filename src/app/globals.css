@@ -1532,7 +1532,7 @@
 
 /* ------------------------------------------------------------------
    Classic surface: the original paper-and-grid look.
-   Applied only on the landing pages (/ and /review) through
+   Applied only on the landing pages (the home page only) through
    `html[data-surface="classic"]`, set by `RouteSurface` and by an inline
    script before first paint. Every other page uses the modern look above.
    ------------------------------------------------------------------ */

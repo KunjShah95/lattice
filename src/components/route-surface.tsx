@@ -4,11 +4,11 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 /**
- * The landing pages keep the original paper-and-grid look; every other page
+ * The home page keeps the original paper-and-grid look; every other page
  * uses the modern one. The surface is a data attribute on <html>, so the
  * header and footer (shared across routes) restyle with the page.
  */
-export const LANDING_PATHS = ["/", "/review"];
+export const LANDING_PATHS = ["/"];
 
 export function surfaceFor(pathname: string) {
   const clean = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
