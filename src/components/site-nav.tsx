@@ -22,19 +22,19 @@ import { announcePopup, onOtherPopup } from "@/lib/popups";
  * here, so it sits in the More menu rather than being buried at the page bottom.
  */
 const primary = [
-  { href: "/", label: "Index" },
-  { href: "/all", label: "All tools" },
-  { href: "/stack-builder", label: "Stack Builder" },
+  { href: "/all", label: "Tools" },
+  { href: "/stack-builder", label: "Stack builder" },
   { href: "/compare", label: "Compare" },
-  { href: "/fix", label: "Fix" },
+  { href: "/fix", label: "Fix a problem" },
 ] as const;
 
 const secondary = [
-  { href: "/blog", label: "Essays" },
-  { href: "/roles", label: "By role" },
-  { href: "/bands", label: "By band" },
+  { href: "/blog", label: "Articles" },
+  { href: "/roles", label: "By job role" },
+  { href: "/bands", label: "By area" },
   { href: "/glossary", label: "Glossary" },
-  { href: "/methodology", label: "Method" },
+  { href: "/methodology", label: "How it works" },
+  { href: "/review", label: "Stack review" },
 ] as const;
 
 function useIsActive() {
@@ -122,7 +122,7 @@ export function DesktopNav() {
               className="pop-in absolute left-0 top-[calc(100%+0.6rem)] z-40 w-56 overflow-hidden rounded-[var(--r-card)] border border-border-strong bg-bg-elevated p-1.5 shadow-float"
             >
               <p className="px-2.5 pb-1.5 pt-1.5 text-[12px] font-mono uppercase tracking-[0.1em] text-fg-subtle">
-                Browse another way
+                More
               </p>
               {secondary.map((l) => (
                 <Link
@@ -232,11 +232,11 @@ export function MobileNav() {
             <ul className="page-shell py-3">
               <li className="pb-2">
                 <Link
-                  href="/review"
+                  href="/stack-builder"
                   onClick={() => setOpen(false)}
-                  className="btn-ink group flex h-12 w-full items-center justify-center gap-2 rounded-[var(--r-control)] px-4 text-[15px] font-medium"
+                  className="btn-glow group flex h-12 w-full items-center justify-center gap-2 px-4 text-[15px] font-medium"
                 >
-                  Get a stack review
+                  Build a stack
                   <span aria-hidden="true" className="nudge">→</span>
                 </Link>
               </li>
@@ -278,7 +278,7 @@ export function MobileNav() {
               ))}
 
               <li className="pt-5">
-                <p className="t-label px-1 pb-2">Browse another way</p>
+                <p className="t-label px-1 pb-2">More</p>
               </li>
               <li className="grid grid-cols-2 gap-2">
                 {secondary.map((l) => (

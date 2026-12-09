@@ -11,7 +11,7 @@ import { PAGE_GUIDANCE } from "@/lib/guidance";
 export const metadata: Metadata = {
   title: "AI infrastructure glossary",
   description:
-    `${glossary.length} terms from production AI systems defined plainly — batching, ` +
+    `$Glossary from production AI systems defined plainly — batching, ` +
     `the KV cache, prefix caching, reranking, LoRA, DPO, prompt injection and ` +
     `evals, each with what it implies for a decision.`,
   alternates: { canonical: "/glossary" },
@@ -57,20 +57,18 @@ export default function GlossaryIndexPage() {
           {glossary.length} terms
         </p>
         <h1 className="mt-4 t-h1">
-          The words, defined once.
+          Glossary
         </h1>
         <p className="measure mt-4 text-[17px] leading-relaxed text-fg-muted">
-          Short enough to answer a question, opinionated enough to be useful.
-          Each entry says what the term{" "}
-          <em className="text-fg not-italic">implies for a decision</em>, not just
-          what it names — and every term mentioned in the{" "}
+          Short definitions of {glossary.length} terms, each with what it means
+          for your choices. Terms used in the{" "}
           <Link
             href="/blog"
             className="text-fg underline decoration-border-strong underline-offset-4 transition-colors hover:decoration-accent"
           >
-            essays
+            articles
           </Link>{" "}
-          links here automatically.
+          link here.
         </p>
       </header>
 

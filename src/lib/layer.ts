@@ -35,7 +35,7 @@ export const BANDS: ReadonlyArray<{
     roman: "I",
     title: "Compute",
     layers: [1, 2],
-    sounds: "too slow, too expensive",
+    sounds: "slow or costly",
   },
   {
     id: "state",
@@ -49,7 +49,7 @@ export const BANDS: ReadonlyArray<{
     roman: "III",
     title: "Control",
     layers: [5, 6, 7, 8, 9],
-    sounds: "unreliable, unmeasured",
+    sounds: "unreliable or untested",
   },
 ] as const;
 

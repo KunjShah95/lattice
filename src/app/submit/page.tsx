@@ -101,14 +101,12 @@ export default function SubmitPage() {
 
       <InfoPageHeader
         breadcrumb="Submit"
-        eyebrow="Submit · reviewed by a person"
+        eyebrow="Submit"
         title="Submit a tool"
         lede={
           <>
-            This index is ordered by stack layer rather than popularity, which
-            only means something if the order is deliberate. Every entry was
-            placed by a person who decided where it belonged and why. A
-            submission is a proposal for that decision, not a request to skip it.
+            Every tool here is placed by hand. A person reads each submission
+            and decides if and where it fits.
           </>
         }
       />

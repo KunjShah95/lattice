@@ -112,12 +112,11 @@ export default function CorrectionsPage() {
           {corrections.length} changes · {earliest ?? AS_OF} onward
         </p>
         <h1 className="mt-4 t-h1">
-          What this index has got wrong.
+          Corrections
         </h1>
         <p className="measure mt-4 text-[17px] leading-relaxed text-fg-muted">
-          Every change to the {toolCount} entries, in order, generated from the
-          commit log rather than kept by hand. An index that says it wants to be
-          corrected and then shows no corrections has told you nothing.
+          Every change made to the {toolCount} tools, newest first, taken
+          directly from the change history.
         </p>
       </header>
 

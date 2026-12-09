@@ -56,33 +56,31 @@ export default function CompareIndexPage() {
 
       <header>
         <p className="t-label">
-          {resolvedComparisons.length} comparisons
+          Compare
         </p>
         <h1 className="mt-4 t-h1">
-          When the list is not the answer.
+          Compare two tools
         </h1>
         <p className="measure mt-4 text-[17px] leading-relaxed text-fg-muted">
-          A directory can tell you what exists. It cannot tell you which of two
-          things to pick. These comparisons cover tools that are genuine
-          substitutes for one another, and end with a recommendation rather
-          than a feature grid.
+          Each comparison covers two tools that do the same job, and ends with
+          a clear recommendation.
         </p>
         {/* The written pages cover the pairs somebody wrote; this covers the rest. */}
         <p className="measure mt-4 text-[17px] leading-relaxed text-fg-muted">
-          Not seeing your pair?{" "}
+          Can&apos;t find your pair?{" "}
           <Link
             href="/compare/build"
             className="text-fg underline decoration-border-strong underline-offset-4 transition-colors hover:decoration-accent"
           >
-            Build your own comparison
+            Make your own comparison
           </Link>{" "}
-          from any three tools, in any layers.
+          with up to three tools.
         </p>
         {/* The other half of the same decision: a comparison is for a reader
             weighing two tools, this is for the reader who has already decided
             to leave one. Linked here because this is the page they land on. */}
         <p className="editorial-justify mt-3 max-w-[56ch] text-pretty text-[14px] leading-relaxed text-fg-muted">
-          Already decided to leave something?{" "}
+          Want to switch from a tool?{" "}
           <Link
             href="/alternatives"
             className="text-fg underline decoration-border-strong underline-offset-4 transition-colors hover:decoration-accent"

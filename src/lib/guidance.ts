@@ -310,44 +310,44 @@ export function rulesFromComparisons(slugs: readonly string[], max = 3): string[
 export const PAGE_GUIDANCE = {
   home: {
     rules: [
-      "Build from the bottom of the stack up, but buy from the top down. Start with a hosted model and an eval set; own lower layers only when a measurement says so.",
-      "Every layer you add is a layer you operate. Add one when a measured failure names it, not when a diagram suggests it.",
-      "Anything in the request path adds latency to every call; anything offline adds none. Stay offline until production forces otherwise.",
+      "Start simple. Use a hosted model and a small set of test questions. Run lower layers yourself only when you have measured a need.",
+      "Every layer you add is more to look after. Add one when a real problem needs it.",
+      "Anything that runs during a request makes every answer slower. Do work in advance where you can.",
     ],
     answers: [
       {
         question: "What is Lattice?",
         answer:
-          "A curated index of AI infrastructure tools, ordered by where they sit in a real system rather than by popularity. Every entry carries licence, deployment and cost facts, verified on a dated schedule.",
+          "A guide to AI infrastructure tools, ordered by where they fit in a real system, not by popularity. Each tool lists its licence, how it runs and what it costs, with the date we checked.",
       },
       {
         question: "Is Lattice sponsored by the tools it lists?",
         answer:
-          "No. It takes no sponsorship and carries no referral links; entries are hand-picked, not paid for or submitted.",
+          "No. Lattice takes no sponsorship and has no referral links. Tools are chosen by hand.",
       },
       {
         question: "Where should I start?",
         answer:
-          "Use the nine-lesson path on the Start page if you are new to AI infrastructure or building your first AI feature, or the Stack Builder if you already know your workload and constraints.",
+          "New to this? Use the nine lessons on the Start page. Already know what you are building? Use the stack builder.",
       },
     ],
   },
   all: {
     rules: [
-      "Filter on constraints first and features second. Licence and deployment rule tools out faster than any feature list rules them in.",
-      "A long shortlist is a sign the requirement is vague. Write the requirement down before you compare three more tools.",
-      "Prefer the tool your team can operate over the tool that tops a benchmark. Operations cost outlives benchmark wins.",
+      "Filter by your limits first (licence, hosting, cost), then look at features. Limits rule tools out faster than features rule them in.",
+      "A long shortlist usually means your needs are unclear. Write them down before comparing more tools.",
+      "Benchmarks are short-lived. Choose the tool your team can run well over the one that wins a benchmark.",
     ],
     answers: [
       {
         question: "How do I narrow this list quickly?",
         answer:
-          "Set the hard constraints first: self-hosted or managed, open licence or not, and cost model. That usually removes most entries before you read a single description.",
+          "Start with your limits: self-hosted or managed, open licence or not, and price type. That removes most tools before you read a single description.",
       },
       {
         question: "Why are tools grouped by layer?",
         answer:
-          "Because the layer decides what a tool is responsible for. Two tools in different layers rarely compete; two in the same layer usually do.",
+          "Because the layer shows what a tool is for. Tools in different layers rarely compete. Tools in the same layer usually do.",
       },
     ],
   },

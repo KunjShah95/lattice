@@ -109,13 +109,11 @@ export default function ReviewPage() {
       <section className="relative overflow-hidden">
         <div className="relative mx-auto max-w-5xl px-5 pb-16 pt-16 text-center sm:px-6 sm:pb-20 sm:pt-24">
           <h1 className="mx-auto max-w-3xl text-balance font-display text-[42px] font-medium leading-[1.0] tracking-[-0.035em] sm:text-[62px]">
-            A second opinion on your AI stack, from the engineer who mapped all of it.
+            Get a free review of your AI stack
           </h1>
           <p className="mx-auto mt-6 max-w-[56ch] text-pretty text-[16px] leading-relaxed text-fg-muted sm:text-[17px]">
-            Send what you are building. Get back a written, layer-by-layer review
-            (what to keep, what to swap, what it will cost and where it will
-            break) from the maintainer of a {toolCount}-tool index that publishes when{" "}
-            <em>not</em> to use each one.
+            Tell us what you are building. You get a written review of each
+            layer: what to keep, what to change, and what it will cost.
           </p>
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-5">
             <BookButton className="w-full sm:w-auto">
@@ -192,14 +190,14 @@ export default function ReviewPage() {
         <section aria-labelledby="deliverable" className="py-20">
           <SectionHeading
             id="deliverable"
-            title="A decision document, not a call you have to take notes on."
-            lede="Every review is written down, dated and yours to keep. Each recommendation carries the trade-off behind it, so the reasoning survives the person who read it, long after the excerpt above."
+            title="A written report you keep"
+            lede="Every review is written down and dated. Each recommendation says why, so you can share it with your team."
           />
         </section>
 
         {/* ── How it works ──────────────────────────────────────────── */}
         <section aria-labelledby="how" className="border-t border-border py-20">
-          <SectionHeading id="how" title="Three steps, no meetings required." />
+          <SectionHeading id="how" title="How it works" />
           <ol className="mt-12 grid gap-4 md:grid-cols-3">
             {STEPS.map((s) => (
               <li
@@ -219,7 +217,7 @@ export default function ReviewPage() {
         <section aria-labelledby="proof" className="border-t border-border py-20">
           <SectionHeading
             id="proof"
-            title="The review uses the same rulebook the index publishes."
+            title="The same rules as the index"
             lede="You can read the criteria before you book. Every tool's use-when and skip-when, every comparison verdict and every correction are public."
           />
           <dl className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-border shadow-ink md:grid-cols-4">
