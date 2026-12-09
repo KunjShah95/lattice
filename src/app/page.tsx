@@ -15,7 +15,7 @@ import { site } from "@/lib/site";
 import { bandColor } from "@/lib/layer";
 import { resolvedSymptoms } from "@/lib/symptoms";
 
-const HEADLINE = ["The", "infrastructure", "behind", "working", "AI", "systems."];
+const HEADLINE = ["Choose", "the", "right", "tools", "for", "your", "AI", "app."];
 
 /** Names for the marquee: a spread across the whole index, not the first 30. */
 const MARQUEE = allTools
@@ -24,10 +24,10 @@ const MARQUEE = allTools
   .map((t) => t.name);
 
 const STATS = [
-  { value: String(toolCount), label: "tools indexed" },
-  { value: String(stackLayers.length), label: "stack layers" },
-  { value: "2", label: "sentences per entry: use it, skip it" },
-  { value: "6mo", label: "max age of any licence or cost fact" },
+  { value: String(toolCount), label: "tools" },
+  { value: String(stackLayers.length), label: "layers of an AI app" },
+  { value: "2", label: "notes per tool: use it, skip it" },
+  { value: "6", label: "months at most between checks" },
 ] as const;
 
 function Arrow() {
@@ -70,7 +70,7 @@ export default function HomePage() {
             <div className="min-w-0 lg:sticky lg:top-28 lg:self-start">
               <p className="hero-pill t-label">
                 <span aria-hidden="true" className="pulse-dot h-1.5 w-1.5 rounded-full bg-band-state" />
-                {toolCount} tools · nine layers · checked this quarter
+                {toolCount} tools, checked regularly
               </p>
 
               <h1 className="t-display mt-6">
@@ -79,7 +79,6 @@ export default function HomePage() {
                     <span className="mask-line">
                       <span
                         style={{ "--i": i } as React.CSSProperties}
-                        className={word === "working" ? "serif-accent text-glow pr-[0.08em]" : undefined}
                       >
                         {word}
                       </span>
@@ -90,10 +89,9 @@ export default function HomePage() {
               </h1>
 
               <p className="t-lead measure mt-6">
-                Every entry carries two sentences: when to use it, and when to
-                skip it. Most directories publish the first. This one publishes
-                the second, because that is the sentence that tells you whether
-                anything here is worth your time.
+                Lattice lists {toolCount} AI infrastructure tools. Every tool
+                says when to use it and when to skip it, so you can decide
+                quickly.
               </p>
 
               <HeroPicker
@@ -103,7 +101,7 @@ export default function HomePage() {
                     href="/all"
                     className="group inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-fg-muted transition-colors hover:text-fg"
                   >
-                    or browse all {toolCount}
+                    or see all {toolCount} tools
                     <span aria-hidden="true" className="nudge">
                       →
                     </span>
@@ -112,14 +110,13 @@ export default function HomePage() {
               />
 
               <p className="mt-6 max-w-[46ch] text-[14.5px] leading-relaxed text-fg-muted">
-                Licence and cost facts are dated, and the build fails if any
-                entry is more than six months old. A stale entry cannot reach
-                production.
+                Licence and cost details are dated and re-checked at least every
+                six months.
                 <Link
                   href="/methodology"
                   className="ml-1 text-fg underline decoration-border-strong underline-offset-4 transition-colors hover:decoration-accent"
                 >
-                  Read the method
+                  How we check
                 </Link>
                 .
               </p>
@@ -162,16 +159,16 @@ export default function HomePage() {
       <section aria-labelledby="fix-heading" className="section">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="t-label">Start from the symptom</p>
+            <p className="t-label">Fix a problem</p>
             <h2 id="fix-heading" className="t-h2 mt-3">
-              Something is wrong. <span className="serif-accent text-glow pr-[0.06em]">Where?</span>
+              Pick the problem you have
             </h2>
           </div>
           <Link
             href="/fix"
             className="group inline-flex min-h-10 items-center gap-1.5 text-[14.5px] font-medium text-fg-muted transition-colors hover:text-fg"
           >
-            All symptoms
+            All problems
             <span aria-hidden="true" className="nudge">→</span>
           </Link>
         </div>
@@ -213,11 +210,11 @@ export default function HomePage() {
               className="crop group relative flex h-full min-h-[10.5rem] flex-col justify-between gap-8 overflow-hidden rounded-[var(--r-sheet)] border border-border-strong bg-bg-sunken p-6 transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-lift"
             >
               <span className="font-mono text-[12px] uppercase tracking-[0.08em] text-fg-muted">
-                Choosing, not fixing
+                Not sure yet?
               </span>
               <span className="flex items-end justify-between gap-3">
                 <span className="text-pretty text-[20px] font-medium leading-snug tracking-[-0.02em] transition-colors group-hover:text-accent">
-                  Compare tools, including across layers
+                  Compare tools side by side
                 </span>
                 <Arrow />
               </span>
@@ -235,16 +232,16 @@ export default function HomePage() {
       {/* The index — the legend for the diagram above. */}
       <div id="all" className="scroll-mt-20">
         <div className="pt-4">
-          <p className="t-label">The index</p>
+          <p className="t-label">Browse by layer</p>
           <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
-            <h2 className="t-h2">Nine layers, <span className="serif-accent text-glow pr-[0.06em]">substrate</span> first.</h2>
+            <h2 className="t-h2">All tools, by layer</h2>
             <span className="font-mono text-[13px] tabular-nums text-fg-subtle">
-              {categories.length} sections · {toolCount} tools
+              {categories.length} layers · {toolCount} tools
             </span>
           </div>
           <p className="measure mt-3 text-[15.5px] leading-relaxed text-fg-muted">
-            Ordered by where a request passes through, not by popularity. Open a
-            section to see every entry in it.
+            Layers run from the hardware up to your app. Open a layer to see
+            its tools.
           </p>
         </div>
 
@@ -268,35 +265,33 @@ export default function HomePage() {
           <div className="panel p-7">
             <h2 className="t-h3">What is AI infrastructure?</h2>
             <p className="measure mt-3 text-[15.5px] leading-relaxed text-fg-muted">
-              AI infrastructure is everything between your product and the model:
-              runtimes that serve weights, gateways that route requests, stores
-              that hold embeddings, frameworks that run agents, and evals that
-              say whether any of it works. Lattice indexes {toolCount} such tools
-              as one stack, ordered by depth —{" "}
+              AI infrastructure is everything between your product and the AI
+              model: servers that run the model, gateways that route requests,
+              databases that store embeddings, frameworks for agents, and tests
+              that check it all works. Lattice lists {toolCount} such tools
+              in one stack. You can{" "}
               <Link
                 href="/all"
                 className="text-fg underline decoration-border-strong underline-offset-4 transition-colors hover:decoration-accent"
               >
                 browse every tool
               </Link>
-              , or{" "}
+              {" "}or{" "}
               <Link
                 href="/stack-builder"
                 className="text-fg underline decoration-border-strong underline-offset-4 transition-colors hover:decoration-accent"
               >
-                build your stack
+                build your own stack
               </Link>
               .
             </p>
           </div>
 
           <div className="panel p-7">
-            <h2 className="t-h3">How this list is kept</h2>
+            <h2 className="t-h3">How the list is kept</h2>
             <p className="measure mt-3 text-[15.5px] leading-relaxed text-fg-muted">
-              Entries are hand-picked rather than submitted, and ordered by where
-              they sit in a real system rather than by how popular they are. Any
-              licence or cost figure older than six months fails the build. When
-              something changes, it is listed on{" "}
+              Tools are chosen by hand, not paid for, and ordered by where they
+              fit in a real system, not by popularity. Changes are listed on{" "}
               <Link
                 href="/corrections"
                 className="text-fg underline decoration-border-strong underline-offset-4 transition-colors hover:decoration-accent"
@@ -319,10 +314,10 @@ export default function HomePage() {
 
         <div className="mt-10 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[13px] text-fg-subtle">
           <Link href="/all" className="transition-colors hover:text-fg">
-            All {toolCount} tools, filterable →
+            All {toolCount} tools →
           </Link>
           <Link href="/start" className="transition-colors hover:text-fg">
-            Learn the nine layers from zero →
+            New to this? Start here →
           </Link>
         </div>
       </section>
@@ -341,12 +336,12 @@ export default function HomePage() {
       {/* Closing call: the one place the page asks for something. */}
       <section className="pb-8 sm:pb-12">
         <div className="cta-sheet relative overflow-hidden rounded-[var(--r-sheet)] border border-border-strong px-6 py-14 text-center sm:px-12 sm:py-20">
-          <h2 className="t-h1 mx-auto max-w-[18ch]">
-            Pick the parts. <span className="serif-accent text-glow pr-[0.06em]">Skip</span> the guesswork.
+          <h2 className="t-h1 mx-auto max-w-[22ch]">
+            Build your AI stack in two minutes
           </h2>
           <p className="t-lead mx-auto mt-5 max-w-[48ch]">
-            Tell the builder what you are shipping and get a stack, a cost
-            heuristic and the reasons each tool made the cut.
+            Say what you are building. You get a list of tools, a rough
+            monthly cost and a reason for each pick. Free, no sign-up.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link href="/stack-builder" className="btn-glow group inline-flex h-12 items-center gap-2 px-6 text-[16px] font-medium">
@@ -354,7 +349,7 @@ export default function HomePage() {
               <Arrow />
             </Link>
             <Link href="/all" className="btn-paper inline-flex h-12 items-center px-6 text-[16px] font-medium">
-              Browse all {toolCount}
+              See all tools
             </Link>
           </div>
         </div>

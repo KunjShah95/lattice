@@ -54,10 +54,10 @@ export function SiteHeader() {
           {/* The one call to action in the chrome. Below `sm` it moves into
               the mobile drawer, where there is room for it at full width. */}
           <Link
-            href="/review"
+            href="/stack-builder"
             className="btn-glow group ml-1 hidden h-9 items-center gap-1.5 px-4 text-[14px] font-medium sm:inline-flex"
           >
-            Get a review
+            Build a stack
             <span aria-hidden="true" className="nudge">→</span>
           </Link>
           <MobileNav />
