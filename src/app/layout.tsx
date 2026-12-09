@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist, Geist_Mono, IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Serif, Instrument_Serif } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 import { SearchProvider, earlyShortcutScript } from "@/components/search-provider";
 import { SiteFooter } from "@/components/site-footer";
 import { ChannelCapture } from "@/components/track-link";
+import { RouteSurface, surfaceInitScript } from "@/components/route-surface";
 import { SiteHeader } from "@/components/site-header";
 import { SpotLight } from "@/components/spot-light";
 import { themeInitScript } from "@/components/theme-toggle";
@@ -34,6 +35,11 @@ const instrument = Instrument_Serif({
   style: ["italic"],
   preload: false,
 });
+
+/** Original faces, used only on the landing pages (`data-surface="classic"`). */
+const plexSans = IBM_Plex_Sans({ variable: "--font-plex-sans", subsets: ["latin"], weight: ["400", "500", "600"], preload: false });
+const plexMono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"], weight: ["400", "500"], preload: false });
+const plexSerif = IBM_Plex_Serif({ variable: "--font-plex-serif", subsets: ["latin"], weight: ["500"], preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -131,11 +137,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${instrument.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${instrument.variable} ${plexSans.variable} ${plexMono.variable} ${plexSerif.variable} h-full antialiased`}
     >
       <head>
         {/* Applies the stored/system theme before first paint. */}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: surfaceInitScript }} />
         {/* Records a ⌘K pressed before hydration; see search-provider. */}
         <script dangerouslySetInnerHTML={{ __html: earlyShortcutScript }} />
       </head>
@@ -147,6 +154,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         */}
         <SearchProvider>
           <SpotLight />
+          <RouteSurface />
           <SiteHeader />
           {/*
             Skip link. The header carries nine layer links plus the search and
