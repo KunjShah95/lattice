@@ -149,7 +149,7 @@ export function SiteFooter() {
               links, so as plain inline text the line had no break points and
               ran 28px off a 320px phone. */}
           <p className="flex flex-wrap items-center gap-y-1 font-mono text-[13px] text-fg-subtle">
-            © {site.copyrightYear} {site.copyrightHolder}
+            © {site.copyrightYear}{" "}{site.author?.url ? (<a href={site.author.url} className="transition-colors hover:text-fg-muted">{site.copyrightHolder}</a>) : (site.copyrightHolder)}
             <span className="px-2" aria-hidden="true">·</span>
             <Link href="/contact" className="transition-colors hover:text-fg-muted">
               Contact
