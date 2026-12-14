@@ -118,13 +118,11 @@ export default function CompareBuilderPage() {
           Pick any three
         </p>
         <h1 className="mt-4 t-h1">
-          Compare tools that were never meant to be compared.
+          Compare any tools
         </h1>
         <p className="measure mt-4 text-[17px] leading-relaxed text-fg-muted">
-          The written comparisons cover tools that do the same job. This one takes any
-          tools from any layers, shows where they differ, and says so when they are not
-          substitutes. Vendors do not publish this page, because each of them sells one
-          of the columns.
+          Pick any tools, from any layer, and see how they differ. If they do
+          different jobs, we say so.
         </p>
       </header>
 

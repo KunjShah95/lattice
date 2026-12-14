@@ -53,17 +53,15 @@ export default function FixIndexPage() {
 
       <header>
         <p className="t-label">
-          {resolvedSymptoms.length} symptoms
+          Fix a problem
         </p>
         <h1 className="mt-4 t-h1">
-          Start from what is wrong.
+          Fix a problem
         </h1>
         <p className="measure mt-4 text-[17px] leading-relaxed text-fg-muted">
-          Nobody opens a directory because they want a vector database. They
-          open it because answers are wrong, or slow, or the bill doubled. Pick
-          the symptom; each one is an ordered checklist through the stack,
-          cheapest check first, with the tools worth reaching for at each step
-          and when to skip them.
+          Pick the problem you have, such as slow answers, wrong answers or a
+          high bill. Each one is a checklist, starting with the cheapest check,
+          with tools to try at each step.
         </p>
       </header>
 

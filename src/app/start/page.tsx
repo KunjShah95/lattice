@@ -125,8 +125,8 @@ export default function StartPage() {
       <InfoPageLayout
         breadcrumb="Start here"
         eyebrow="Start here"
-        title="AI infrastructure from zero."
-        lede="Nine short lessons, one for each layer of the stack, in the order you will need them and not the order they are drawn. Each one says what the layer is, gives you one thing to try, and tells you when to leave it alone."
+        title="Learn AI infrastructure from scratch"
+        lede="Nine short lessons, one for each layer. Each says what the layer is, gives you one thing to try, and tells you when to skip it."
       >
         {/* The whole path at a glance. Anchors, not a client component: nine
             links need no state, and each lesson is addressable on its own, so
@@ -225,11 +225,10 @@ export default function StartPage() {
           </ol>
         </section>
 
-        <InfoSection title="Then build one thing: a first RAG app in five steps">
+        <InfoSection title="Then build your first app in five steps">
           <p>
-            The lessons are the map. This is one route across it, for people
-            who have never shipped an AI feature: pick the tool at each step,
-            in order, and stop when you have something that answers a question.
+            Never shipped an AI feature? Pick one tool at each step, in order,
+            and stop when your app can answer a question.
           </p>
           <ol className="mt-6 space-y-0">
             {STEPS.map((s) => (
@@ -261,12 +260,11 @@ export default function StartPage() {
             ))}
           </ol>
         </InfoSection>
-        <InfoSection title="After step five">
+        <InfoSection title="What next">
           <p>
-            You have a working app and a measurement. From here the index earns
-            its keep: compare alternatives, read the symptom checklists when
-            something breaks, and use the Stack Builder when the shape of the
-            workload changes.
+            You now have a working app. Compare alternatives, use the problem
+            checklists when something breaks, and use the stack builder when
+            your needs change.
           </p>
           <p>
             <Link

@@ -47,15 +47,14 @@ export default function AboutPage() {
       <InfoPageLayout
       breadcrumb="About"
       eyebrow={`About · ${site.name}`}
-      title="A curated index, not a popularity list."
+      title="About Lattice"
       lede={site.tagline}
     >
       <InfoSection title="What this is">
         <p>{site.description}</p>
         <p>
-          The ordering is the argument: stack depth first, popularity second. Most
-          directories in this space list the right categories with no order, which
-          cannot answer where a tool sits relative to what you already run.
+          Tools are ordered by where they fit in your stack, not by popularity,
+          so you can see how each one relates to what you already run.
         </p>
       </InfoSection>
 
@@ -80,8 +79,8 @@ export default function AboutPage() {
 
       <InfoSection title="How to trust it">
         <p>
-          The inclusion rules, verification gates, and known weaknesses are written
-          out on the <Link href="/methodology">methodology page</Link>. Changes to
+          How tools are chosen and checked is explained on the{" "}
+          <Link href="/methodology">how it works page</Link>. Changes to
           entries are listed on <Link href="/corrections">Corrections</Link>.
         </p>
         <p>

@@ -74,16 +74,14 @@ export default function BandsIndexPage() {
 
       <header>
         <p className="t-label">
-          {BANDS.length} bands · {BANDS.reduce((n, b) => n + b.layers.length, 0)} layers
+          By area
         </p>
         <h1 className="mt-4 t-h1">
-          Nine layers, three bands.
+          Three areas, nine layers
         </h1>
         <p className="measure mt-4 text-[17px] leading-relaxed text-fg-muted">
-          The layers are ordered because they are a dependency chain — you cannot
-          tune weights before you serve them. But a reader rarely arrives with a
-          layer in mind; they arrive with a symptom. And almost every production
-          problem lives in one of these three places.
+          The nine layers fall into three areas. Most problems in a live AI app
+          start in one of them.
         </p>
       </header>
 

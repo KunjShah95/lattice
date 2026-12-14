@@ -75,16 +75,15 @@ export default function StackBuilderPage() {
 
       <header>
         <p className="t-label">
-          Tell me what to use
+          Stack builder
         </p>
         <h1 className="mt-4 t-h1">
-          Build my AI stack.
+          Build your AI stack
         </h1>
         <p className="measure mt-4 text-[17px] leading-relaxed text-fg-muted">
-          Describe your case — or start from a real one below. The stack updates
-          as you answer, every answer becomes part of a shareable link, and the
-          decision copies out as a report. Drawn from the 112 tools already in
-          the index; estimates are heuristic bands, not vendor quotes.
+          Answer a few questions, or start from an example below. You get a
+          list of tools and a link you can share. Costs are rough estimates,
+          not vendor quotes.
         </p>
       </header>
       <div className="mt-8">

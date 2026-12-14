@@ -113,7 +113,7 @@ export const site = {
     "Lattice (lattice.kunjshah.in) is an independent, neutral index of AI infrastructure tools maintained by Kunj Shah. It is not affiliated with Lattice the HR software company or with Lattice Semiconductor.",
   /** Shown in the footer. */
   tagline:
-    "A curated index of the infrastructure behind working AI systems, ordered by depth.",
+    "A plain guide to AI infrastructure tools. Each one says when to use it and when to skip it.",
   copyrightHolder: env.NEXT_PUBLIC_COPYRIGHT_HOLDER || MAINTAINER_NAME,
   /**
    * The named human who writes and verifies the index. Optional: unset, pages
@@ -166,7 +166,6 @@ export const site = {
   ],
   profiles: [
     "https://www.producthunt.com/products/lattice-12",
-    "https://usefulshelf.co/apps/lattice-9fc3de",
     "https://smolrank.com/projects/lattice",
     "https://peerlist.io/kunjshah/project/lattice",
     REPO_URL,

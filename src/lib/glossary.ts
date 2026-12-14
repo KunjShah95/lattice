@@ -33,7 +33,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "paged-attention",
     term: "Paged attention",
     definition:
-      "Managing the KV cache in fixed-size blocks rather than one contiguous allocation, so memory is not fragmented and sequences can share a batch.",
+      "A way of storing the model's working memory in small blocks, so less memory is wasted and more requests fit on one GPU.",
     detail:
       "This is the change that made GPU serving practical at scale, and the reason vLLM became the default. Before it, a batch was sized for the worst-case sequence in it. After it, you size for the average and grow dynamically. If you are choosing a runtime and do not know any other criterion, this is the one to know.",
     layer: 1,
@@ -45,7 +45,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "kv-cache",
     term: "KV cache",
     definition:
-      "The saved attention keys and values from tokens already processed, so the model does not recompute them for every new token.",
+      "The model's short-term memory of the text it has already read, saved so it does not redo that work for every new word.",
     detail:
       "It is what makes generation incremental rather than quadratic, and its size is the main thing that determines how many concurrent sequences fit on a GPU. It grows with context length and batch size, which is why long contexts and high concurrency compete for the same memory.",
     layer: 1,
@@ -55,7 +55,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "continuous-batching",
     term: "Continuous batching",
     definition:
-      "Adding new sequences to a batch as others finish, rather than waiting for the whole batch to complete.",
+      "Starting new requests as soon as others finish, instead of waiting for a whole group to complete.",
     detail:
       "It exploits the fact that sequence lengths vary wildly within a batch: waiting for the longest wastes most of the slot. Under steady, low-concurrency traffic there is never enough in flight to fill a batch, so this buys you nothing. That traffic-shape dependency is the biggest single factor in picking a runtime.",
     layer: 1,
@@ -66,7 +66,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "prefix-caching",
     term: "Prefix caching",
     definition:
-      "Reusing the KV cache for a prompt prefix that has already been processed, instead of recomputing it.",
+      "Reusing the work already done on the start of a prompt when many requests begin the same way.",
     detail:
       "If a large share of your requests begin with the same few hundred tokens (a long system prompt, a cached document, a shared tool schema), this is worth more than every other optimisation combined. If your prompts are short and unrelated, neither vLLM's automatic prefix caching nor SGLang's RadixAttention will do much. It also makes a stable system prompt dramatically cheaper than a per-request one.",
     layer: 1,
@@ -77,7 +77,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "quantisation",
     term: "Quantisation",
     definition:
-      "Storing and computing model weights in fewer bits than they were trained in, to trade accuracy for memory and speed.",
+      "Storing a model's numbers with less precision, which saves memory and speeds it up at a small cost in accuracy.",
     detail:
       "8-bit is nearly free in quality; 4-bit usually is not, and the method matters more than the bit count: AWQ and GPTQ are perceptually better than naive rounding at the same width. FP8 is the easier win on recent NVIDIA hardware. Quantisation changes your throughput numbers but not your architectural decisions, so do it after you have chosen a runtime, not before.",
     layer: 1,
@@ -88,7 +88,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "tensor-parallelism",
     term: "Tensor parallelism",
     definition:
-      "Splitting a single layer's computation across several GPUs, so every token passes through all of them.",
+      "Splitting the work for a single model layer across several GPUs so a big model can run.",
     detail:
       "It is the default answer to 'the model does not fit' and the easiest to get wrong, because it adds a collective operation to every forward pass and the cost grows with sequence length. If your model fits on one GPU with room for KV cache, do not do it. Two GPUs running two replicas behind a load balancer will usually beat one GPU running a sharded 70B.",
     layer: 1,
@@ -98,7 +98,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "speculative-decoding",
     term: "Speculative decoding",
     definition:
-      "Using a small draft model to propose several tokens at once, which a large model then verifies in a single pass.",
+      "Letting a small, fast model guess the next few words and having the large model check them all at once.",
     detail:
       "It is exact, the output distribution is unchanged, and speeds up decoding where it is bottlenecked on memory bandwidth rather than compute. The gain depends on the draft model agreeing with the target, so it helps most for predictable text and least for genuinely creative work. Worth trying when you have already exhausted batching and quantisation.",
     layer: 1,
@@ -108,7 +108,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "time-to-first-token",
     term: "Time to first token",
     definition:
-      "The delay between sending a request and receiving the first token of the response.",
+      "How long you wait after sending a request before the first word of the answer appears.",
     detail:
       "It is the latency number users actually perceive, and it is dominated by queueing rather than by model speed. A user-facing chatbot is judged on TTFT; a batch job is judged on total throughput. Conflating them is how teams end up optimising the wrong metric for months.",
     layer: 1,
@@ -120,7 +120,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "throughput",
     term: "Throughput and latency",
     definition:
-      "Throughput is tokens per second across the whole deployment; latency is how long one request takes. They trade directly against each other.",
+      "Throughput is how many words per second the whole system produces; latency is how long one request takes, and improving one often hurts the other.",
     detail:
       "Batching raises throughput by making each request slower, so the two cannot be optimised independently. What you want depends entirely on traffic shape: an interactive product needs bounded latency under whatever concurrency arrives, a batch job wants total tokens cheap. Benchmark on a concurrency sweep and plot both: never single-stream latency, which will point you at the wrong runtime.",
     layer: 1,
@@ -131,7 +131,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "constrained-output",
     term: "Constrained decoding",
     definition:
-      "Masking the token space during generation so the output can only be a valid instance of a schema, grammar or regex.",
+      "Forcing the model to answer in an exact format, such as valid JSON, by blocking any word that would break the format.",
     detail:
       "Unlike asking a model politely for JSON, this cannot be violated: there is no way to emit a token that would break the grammar. The trade is that constraining generation can make a model look worse at reasoning than it is, so never benchmark reasoning through it. Reach for it when downstream code cannot tolerate malformed output; use validation-and-retry when ergonomics matter more.",
     layer: 1,
@@ -143,7 +143,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "schema-enforcement",
     term: "Validation and repair",
     definition:
-      "Generating freely, then validating the output against a schema and retrying with the error fed back.",
+      "Letting the model answer freely, checking the answer against a format, and asking it to try again if it does not match.",
     detail:
       "Weaker than constrained decoding but far more ergonomic, and it handles messy extraction that token masking handles awkwardly. It gives a typed retry rather than a guarantee. If you cannot decide between the two, start here.",
     layer: 1,
@@ -156,7 +156,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "model-router",
     term: "Model router",
     definition:
-      "A layer that chooses which model answers a given request, from signals known before the model is called.",
+      "A layer that decides which model should answer each request, before any model is called.",
     detail:
       "The workable signals are explicit task identity, user tier, and deterministic input properties. The signal that does not work is a subjective read of how hard the prompt looks: that is where the escalation trap begins, where failures cluster on genuinely hard requests and you pay twice for exactly the cases the big model was needed for.",
     layer: 2,
@@ -167,7 +167,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "escalation-trap",
     term: "The escalation trap",
     definition:
-      "Routing cheap-first and retrying on a bigger model when the answer looks bad, which usually costs more than routing correctly up front.",
+      "Trying a cheap model first and retrying with a bigger one when the answer looks bad, which often costs more than choosing well up front.",
     detail:
       "Three reasons it fails: the cheap model cannot judge its own output, failures cluster on hard cases so escalation doubles cost precisely where it was needed, and one provider hiccup away from a retry storm. It only works when a failure is externally observable (a schema check, a downstream test), in which case it is not a vibe but a validated retry.",
     layer: 2,
@@ -177,7 +177,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "semantic-cache",
     term: "Semantic cache",
     definition:
-      "Reusing a previous response when a new request is sufficiently similar in meaning, skipping the model call entirely.",
+      "Reusing an earlier answer when a new question means nearly the same thing, so the model is not called again.",
     detail:
       "The fastest cost reduction available, and the easiest to get wrong: a cached answer goes stale in a way nobody notices. Scope it by embedding similarity *and* a version of everything that affected the answer, and never cache calls with side effects.",
     layer: 2,
@@ -188,7 +188,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "circuit-breaker",
     term: "Circuit breaker",
     definition:
-      "A per-provider, per-model gate that stops sending traffic somewhere after repeated failures, then probes for recovery.",
+      "A safety switch that stops sending requests to a provider after repeated failures, then checks now and then whether it has recovered.",
     detail:
       "Provider error rates are real and are not independent across providers. A retry policy that assumes independence turns a partial outage into a total one by stampeding the survivor. Breaker plus jittered retries is the minimum for a gateway worth running.",
     layer: 2,
@@ -198,7 +198,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "prompt-caching",
     term: "Provider prompt caching",
     definition:
-      "A discount providers apply when a request repeats a prefix they have already processed.",
+      "A discount some providers give when your request starts with text they have already processed.",
     detail:
       "Completely separate from prefix caching in your own runtime: this is a billing discount, that is a computation saving. The practical consequence is that a large, stable system prompt is far cheaper than one rebuilt per request, which makes prompt structure a cost decision, not just a readability one.",
     layer: 2,
@@ -210,7 +210,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "embedding",
     term: "Embedding",
     definition:
-      "A vector representation of text such that semantically similar inputs land near each other.",
+      "A list of numbers that represents the meaning of a piece of text, so texts with similar meaning have similar numbers.",
     detail:
       "The same model must produce embeddings for documents and queries, or the space is meaningless. The failure mode to know about: embeddings are bad at exact tokens (part numbers, error codes, names), because `ERR-4421` and `ERR-4412` really are nearly the same thing. Users type exact tokens constantly.",
     layer: 3,
@@ -220,7 +220,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "chunking",
     term: "Chunking",
     definition:
-      "Splitting documents into retrievable pieces, which is where RAG quality is mostly won and lost.",
+      "Splitting documents into smaller pieces for searching, which is where most of the quality of a document-search app is won or lost.",
     detail:
       "Fixed token count with overlap is close to the worst reasonable option: it cuts through sentences, tables and arguments. Chunk on structure (headings, paragraphs, table rows), and carry the heading path in the chunk metadata so retrieved text has its own context. Then check the number that correlates most with answer quality: how many chunks you actually feed the model. Fifty is almost always worse than five.",
     layer: 3,
@@ -231,7 +231,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "hybrid-search",
     term: "Hybrid search",
     definition:
-      "Combining lexical retrieval (BM25) with vector retrieval, so exact matches and semantic matches are both found.",
+      "Combining keyword search with meaning-based search, so you find both exact matches and related ideas.",
     detail:
       "Pure vector search misses the specific tokens users type; pure lexical misses paraphrase. Unioning the candidates and then reranking gets both. Most vector databases support this as a single query, and managed ones often behind a flag. If yours does not, that alone justifies a migration.",
     layer: 3,
@@ -242,7 +242,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "reranking",
     term: "Reranking",
     definition:
-      "Re-scoring retrieved candidates with a slower, more accurate model before the generator sees them.",
+      "Re-scoring the search results with a slower, more accurate model before the AI sees them.",
     detail:
       "Bi-encoders embed query and document independently: that is what makes them fast enough to search millions of vectors, and also why they judge relevance poorly. A cross-encoder sees both at once and is far better, but far too slow for the whole corpus. So: cheap retrieval for fifty candidates, cross-encoder for the best five. The highest-leverage addition to an existing RAG system, and the cheapest to try.",
     layer: 3,
@@ -253,7 +253,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "reciprocal-rank-fusion",
     term: "Reciprocal rank fusion",
     definition:
-      "Merging ranked lists from several retrievers by summing the reciprocal of each result's rank, rather than comparing scores.",
+      "A simple way to merge result lists from different searches by giving more credit to results ranked near the top of each list.",
     detail:
       "Score-based fusion requires the retrievers to be on a comparable scale, which they are not. RRF sidesteps that entirely by only using positions, which is why it is the default in hybrid search and almost always the right first attempt.",
     layer: 3,
@@ -263,7 +263,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "vector-index",
     term: "Vector index",
     definition:
-      "An approximate structure, usually HNSW or an IVF variant, that finds nearest neighbours without scanning every vector.",
+      "A shortcut structure that finds the closest matches quickly without checking every stored item.",
     detail:
       "Approximate means a recall/latency trade controlled by a build parameter, which is why you should benchmark recall against a brute-force scan on your own data rather than trusting a published figure. If your corpus is under a few million vectors, brute force is often fast enough and exactly correct.",
     layer: 3,
@@ -273,7 +273,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "recall-at-k",
     term: "Recall@k",
     definition:
-      "Of the documents that should answer a query, the fraction that appear in the top k retrieved.",
+      "Out of all the documents that should answer a question, the share that appear in the top results returned.",
     detail:
       "The single diagnostic that separates a retrieval problem from a generation problem: if the answer is not in the top k, no prompt change will help. Check it on twenty real queries before changing anything. It costs an hour and determines everything that follows.",
     layer: 3,
@@ -283,7 +283,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "context-window",
     term: "Context window",
     definition:
-      "The number of tokens a model can consider at once: a ceiling on what you can send, not a target for what you should.",
+      "The amount of text a model can read at once, which is a limit, not a goal to fill.",
     detail:
       "Long contexts degrade silently rather than gracefully. Models reliably answer from the beginning and end of a long document and perform near chance on the middle. A 50k-token context is therefore a few thousand tokens of reliable signal plus a large quantity that is present, billed, and largely ignored.",
     layer: 3,
@@ -295,7 +295,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "lora",
     term: "LoRA",
     definition:
-      "Training small low-rank matrices alongside frozen weights, so you can adapt a large model without touching it.",
+      "A cheap way to teach a large model something new by training a small add-on instead of changing the whole model.",
     detail:
       "Adapter weights are a few percent of the base model, so training needs a fraction of the memory. QLoRA additionally quantises the frozen base to 4-bit, which brings single-GPU adaptation of models that previously needed several. The practical cost is inference: adapters are only useful if someone is serving them.",
     layer: 4,
@@ -306,7 +306,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "sft",
     term: "Supervised fine-tuning",
     definition:
-      "Training on curated input/output pairs so the model adopts a specific task or response style.",
+      "Training a model on example questions and ideal answers so it learns a specific task or style.",
     detail:
       "The baseline post-training step. Its value depends entirely on example quality: a thousand mediocre pairs produce a model that is reliably mediocre. SFT teaches format and behaviour; it does not reliably teach knowledge, which is what people expect it to do and what it cannot do.",
     layer: 4,
@@ -317,7 +317,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "dpo",
     term: "Direct preference optimisation",
     definition:
-      "Aligning a model to human preferences without an explicit reward model, by optimising on chosen-versus-rejected pairs.",
+      "Training a model to prefer good answers over bad ones, using pairs of chosen and rejected examples.",
     detail:
       "Removes the reward-model training step and its instabilities, which is why it largely replaced RLHF in practice. It needs preference data, which is expensive to produce well, and is where most projects quietly stall.",
     layer: 4,
@@ -328,7 +328,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "rlhf",
     term: "RLHF",
     definition:
-      "Reinforcement learning from human feedback: training a reward model from preferences, then optimising the policy against it.",
+      "Training a model using human ratings of its answers, so it learns what people prefer.",
     detail:
       "The method that made instruction-tuned assistants work, and now largely superseded in new work by DPO and GRPO because of its instability and cost. Still the reference point when you need to understand where the alternatives came from.",
     layer: 4,
@@ -338,7 +338,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "grpo",
     term: "GRPO",
     definition:
-      "Group relative policy optimisation: a reinforcement-learning method that compares a group of sampled answers rather than learning a separate reward model.",
+      "A training method that compares several answers the model wrote for the same question and rewards the better ones.",
     detail:
       "Useful when you have a verifiable reward, a checker or a test, rather than human preference. It sidesteps reward-model training, which is the expensive and fragile part, and is why it shows up in reasoning-model post-training.",
     layer: 4,
@@ -349,7 +349,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "distillation",
     term: "Distillation",
     definition:
-      "Training a smaller model against the outputs of a larger one, to get most of the behaviour at a fraction of the cost.",
+      "Training a smaller model to copy a larger one, to get most of the quality at a lower cost.",
     detail:
       "The best-understood reason to fine-tune, because you have a reference and the training signal is mechanical. The result is a model slightly worse at the edges and dramatically cheaper, which for high-volume well-defined tasks is usually the right trade. Note this is different from quantisation, which changes no behaviour at all.",
     layer: 4,
@@ -360,7 +360,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "zero",
     term: "ZeRO",
     definition:
-      "Sharding optimiser states, gradients and parameters across data-parallel workers to fit a larger model on the same GPUs.",
+      "A way of splitting a training job's memory across many GPUs so a larger model fits.",
     detail:
       "The memory optimisation that makes fine-tuning large models on modest clusters possible. If your model already fits on one device, ZeRO buys nothing and costs communication.",
     layer: 4,
@@ -373,7 +373,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "tool-calling",
     term: "Tool calling",
     definition:
-      "A model emitting a structured request to call a function, which your code executes and returns the result of.",
+      "The model asks for a function to be run, your code runs it, and the result goes back to the model.",
     detail:
       "The mechanism almost all agent systems are built on. The security consequence is that a tool call is model output with the same failure modes as anything else the model produces, including injection arriving via retrieved content or a tool's own error message. Treat arguments as untrusted input.",
     layer: 5,
@@ -384,7 +384,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "agent-loop",
     term: "Agent loop",
     definition:
-      "The control structure where a model decides an action, it is executed, and the result feeds the next turn until the task is done.",
+      "The cycle where the model picks an action, the action runs, and the result goes back to the model until the task is done.",
     detail:
       "Twenty lines, and the least interesting part of an agent system. The engineering is in the host around it: surviving a deploy mid-loop, idempotent side effects, and a hard ceiling on turns and tokens. Prompts are advisory; only the host can stop a loop.",
     layer: 5,
@@ -394,7 +394,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "mcp",
     term: "Model Context Protocol",
     definition:
-      "An open protocol for exposing tools, resources and prompts to models, so integrations are written once rather than per model provider.",
+      "An open standard for connecting tools and data to AI models, so you build each connection once instead of once per provider.",
     detail:
       "The main thing to know is that it moves the integration burden from 'an adapter per provider per tool' to 'one server per tool'. The corollary is a security one: an MCP server is a new dependency that can exfiltrate whatever it is given, so it deserves the same review as any other external service.",
     layer: 5,
@@ -404,7 +404,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "budget-ceiling",
     term: "Budget ceiling",
     definition:
-      "A hard limit on turns, tokens or wall-clock time, enforced by the host rather than requested in the prompt.",
+      "A hard limit on steps, words or time that your code enforces, instead of just asking the model to stop.",
     detail:
       "The instinct is to write 'you have at most ten turns' in the system prompt. That does not work: a prompt is a suggestion to a system good at generating plausible text, with no privileged access to its own budget. Every guarantee you give a user about an agent is a promise the host is keeping.",
     layer: 5,
@@ -416,7 +416,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "durable-execution",
     term: "Durable execution",
     definition:
-      "A workflow engine that checkpoints progress so work resumes after a crash, rather than restarting from nothing.",
+      "A system that saves its progress so a job can pick up where it stopped after a crash instead of starting over.",
     detail:
       "Long, multi-step, partially-completed work full of slow external calls is exactly what these engines were built for, and agent loops are a textbook use case. It solves durability, not idempotency. If the process dies between two side effects, replay will repeat the first unless you designed for it.",
     layer: 6,
@@ -427,7 +427,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "idempotency-key",
     term: "Idempotency key",
     definition:
-      "A client-supplied identifier that lets a server recognise a repeated request and return the original result rather than acting twice.",
+      "A unique ID sent with a request so the server can spot a repeat and return the first result instead of doing it twice.",
     detail:
       "The difference between 'the deploy interrupted my agent' and 'the deploy interrupted my agent and it charged the customer twice'. Durable execution gets you the retry; idempotency gets you safety under it. Side-effecting tools should require one.",
     layer: 6,
@@ -439,7 +439,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "prompt-injection",
     term: "Prompt injection",
     definition:
-      "An attacker getting instructions into your context that your model then follows as if they came from you.",
+      "When an attacker sneaks instructions into the text the model reads, and the model follows them as if you wrote them.",
     detail:
       "Not a bug to be fixed but a property of systems that read untrusted text and act on it. Input filtering catches known patterns; the durable mitigation is not trusting the model's reasoning about permissions, and re-deriving authorisation from authoritative state rather than accepting its claim.",
     layer: 7,
@@ -450,7 +450,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "guardrail",
     term: "Guardrail",
     definition:
-      "Any control that keeps a model from doing something you have decided it must not do.",
+      "Any rule or check that stops an AI from doing something you have decided it must not do.",
     detail:
       "'Safety' is three distinct controls in three distinct places: input filtering in front of the model, output classification behind it, and tool permissions around the actions. Most incidents are one of them missing while the other two look fine. The third is the one that matters and the one almost always missing.",
     layer: 7,
@@ -461,7 +461,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "llama-guard",
     term: "Safety classifier",
     definition:
-      "A model, distinct from the one you are serving, that labels content as safe or unsafe.",
+      "A separate model whose only job is to label text as safe or unsafe.",
     detail:
       "A probabilistic control, which means the error rate is multiplicative with volume: 1% false negatives on a million requests is ten thousand leaks. Treat the rate as a design input and layer independent checks on the actions that matter.",
     layer: 7,
@@ -472,7 +472,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "pii-redaction",
     term: "PII redaction",
     definition:
-      "Detecting and masking personal data before it enters a system you do not control.",
+      "Finding and hiding personal data before it enters a system you do not control.",
     detail:
       "Redact at write time, not at read time. A trace store holding unredacted personal data is a liability that grows with every request, and you cannot retroactively redact what you already logged.",
     layer: 7,
@@ -485,7 +485,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "few-shot",
     term: "Few-shot prompting",
     definition:
-      "Including worked examples in the prompt instead of only describing what you want.",
+      "Putting a few worked examples in the prompt instead of only describing what you want.",
     detail:
       "The single highest-leverage prompting technique, and routinely skipped in favour of another paragraph of instructions. An example conveys format, tone and edge-case handling simultaneously, in a way that prose specifications approach but do not reach.",
     layer: 8,
@@ -495,7 +495,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "system-prompt",
     term: "System prompt",
     definition:
-      "The instruction block that frames a conversation, separate from the user's messages.",
+      "The hidden instructions that set up a conversation, separate from what the user types.",
     detail:
       "Two things about it are easy to get wrong. It is usually where you put behaviour instructions that belong in a validation function, where they will be followed unreliably. And if it is stable, splitting it out and reusing it verbatim enables prefix caching, which is often the single largest cost win available.",
     layer: 8,
@@ -507,7 +507,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "golden-set",
     term: "Golden set",
     definition:
-      "A small, curated set of real cases, with expected behaviour written down, used to tell whether a change helped.",
+      "A small, hand-picked set of real examples with the correct answers written down, used to check whether a change helped.",
     detail:
       "Twenty examples taken from real production traffic beats a thousand invented ones, because twenty real failures contain more information about your actual distribution. A golden set that is never updated becomes a benchmark you have overfitted to: you will improve your score and ship a regression.",
     layer: 9,
@@ -518,7 +518,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "llm-as-judge",
     term: "LLM-as-judge",
     definition:
-      "Using a model to score output against a written rubric, in place of a human.",
+      "Using an AI model to score answers against written criteria, instead of a person.",
     detail:
       "It works, with two caveats that are frequently ignored. Position bias: the same rubric graded with the answer and the reference in swapped order produces different scores, so randomise it. And the judge must be stronger than what it is judging: a weak judge grading a strong model measures the judge.",
     layer: 9,
@@ -529,7 +529,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "eval-gate",
     term: "Regression gate",
     definition:
-      "A check in CI that blocks a merge when a change makes a scored dimension worse.",
+      "An automatic check that blocks a code change if it makes your test scores worse.",
     detail:
       "The thing that makes evals an asset rather than a dashboard. Without it you can still debug with traces; you just cannot tell whether anything you changed helped. Put it in CI on every commit and let it fail: a failing eval is the system telling you something true.",
     layer: 9,
@@ -540,7 +540,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "shadow-traffic",
     term: "Shadow traffic",
     definition:
-      "Replaying a sample of production requests against a candidate model without serving the answers.",
+      "Running real requests through a new model in the background, without showing users its answers.",
     detail:
       "The only way to get a real answer to 'is the new model better' before you switch, and much cheaper than finding out from users. The limitation is that it measures agreement, not satisfaction: you still need an outcome signal.",
     layer: 9,
@@ -552,7 +552,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "cost-per-outcome",
     term: "Cost per successful outcome",
     definition:
-      "Total spend divided by the count of requests that passed whatever quality bar you can define.",
+      "Your total spend divided by the number of requests that met your quality bar.",
     detail:
       "The metric that inverts priorities. Work that fails often and retries becomes visibly expensive; long contexts that do not improve accuracy become visibly wasteful; model calls made 'just in case' stop being invisible. Tokens are an input to this, not the number itself.",
     layer: null,
@@ -562,7 +562,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "open-weight",
     term: "Open weight vs open source",
     definition:
-      "Open weights means you can download and run the model. Open source additionally means the training data, training code and licence permit modification and redistribution.",
+      "Open weights means you can download and run the model; open source also lets you change and share it, including the training code and data.",
     detail:
       "The distinction matters commercially and legally, and most tools called 'open source' are only open-weight. It is also the distinction that decides whether you can fine-tune it, host it for customers, or audit what was trained into it.",
     layer: null,
@@ -571,7 +571,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "mixture-of-experts",
     term: "Mixture of experts",
     definition:
-      "A model with many parameter blocks, of which only a small number are activated per token.",
+      "A model made of many specialist parts, where only a few are used for each word.",
     detail:
       "It decouples parameter count from per-token compute, which is how you get a large model's quality at a small model's cost. The practical consequences are operational: the weights are large even though compute is not, and serving needs to be expert-aware.",
     layer: 1,
@@ -581,7 +581,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "hallucination",
     term: "Hallucination",
     definition:
-      "Fluent, confident output that is not supported by the input or by evidence.",
+      "A confident, fluent answer that is not supported by the input or by facts.",
     detail:
       "Usually discussed as a model property. In practice it is overwhelmingly a *retrieval* and *verification* problem: the model was not given the fact, or was not asked to check. Constrained decoding, citation requirements and abstention do more than any amount of prompting.",
     layer: null,

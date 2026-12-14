@@ -357,6 +357,32 @@ export function credit() {
   };
 }
 
+/**
+ * An Article node for pages that declare `og:type: article` (tool, alternatives
+ * and glossary pages). Crawlers classify a page by its Open Graph type, so a
+ * page that says "article" without an Article node reads as incomplete markup.
+ * The node points at the page's own WebPage rather than restating it.
+ */
+export function articleNode({
+  pageUrl,
+  headline,
+  description,
+}: {
+  pageUrl: string;
+  headline: string;
+  description: string;
+}) {
+  return {
+    "@type": "Article",
+    "@id": `${pageUrl}#article`,
+    headline,
+    description,
+    ...credit(),
+    isPartOf: { "@id": ids.website },
+    mainEntityOfPage: { "@id": pageUrl },
+  };
+}
+
 /** A BreadcrumbList node for a @graph. Paths are site-relative ("" is home). */
 export function breadcrumbNode(
   pageUrl: string,

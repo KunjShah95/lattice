@@ -68,17 +68,14 @@ export default function RolesIndexPage() {
 
       <header className="mb-10">
         <p className="t-label">
-          {ROLES.length} specialisations · {toolCount} tools
+          By job role
         </p>
         <h1 className="mt-4 t-h1">
-          Start from what you own.
+          Tools by job role
         </h1>
         <p className="measure mt-4 text-[17px] leading-relaxed text-fg-muted">
-          The stack diagram answers <em>where things sit</em>; this answers{" "}
-          <em>what you are accountable for</em>. Each specialisation lists the
-          tools that role actually owns, grouped by the layer they live in — so
-          you can see both at once, and see which cross-layer tools (the gateway,
-          the eval harness, the orchestrator) land in more than one column.
+          Pick your role to see the tools you are likely to own, grouped by
+          layer.
         </p>
       </header>
 

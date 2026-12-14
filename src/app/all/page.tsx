@@ -56,18 +56,17 @@ export default function AllToolsPage() {
       />
 
       <header className="pb-8 pt-14 sm:pt-20">
-        <p className="t-label">The whole index</p>
-        <h1 className="t-h1 mt-3">Every tool, filterable.</h1>
+        <p className="t-label">All tools</p>
+        <h1 className="t-h1 mt-3">All {toolCount} tools</h1>
         <p className="measure mt-4 text-[17px] leading-relaxed text-fg-muted">
-          The whole index in one list. Use it when you know what you are looking
-          for; use the{" "}
+          Search and filter every tool. Not sure what you need? Try the{" "}
           <Link
             href="/"
             className="text-fg underline decoration-border-strong underline-offset-4 transition-colors hover:decoration-accent"
           >
             stack diagram
           </Link>{" "}
-          when you do not.
+          first.
         </p>
 
         {/* Three figures, set as figures rather than as a sentence. The old

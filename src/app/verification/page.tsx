@@ -116,15 +116,14 @@ export default function VerificationPage() {
           </ol>
         </nav>
 
-        <Eyebrow className="mt-6 tracking-[0.16em]">Build gate · receipt</Eyebrow>
+        <Eyebrow className="mt-6 tracking-[0.16em]">Checks</Eyebrow>
         <h1 className="mt-4 t-h1">
-          The build refuses stale facts.
+          Old facts are blocked
         </h1>
         <p className="measure mt-4 text-[17px] leading-relaxed text-fg-muted">
-          Licence, cost and deployment data last confirmed more than{" "}
-          {STALE_AFTER_MONTHS} months ago throws an error and stops the deploy. Not
-          a warning, not a review task. A deployed copy of this page is therefore a
-          receipt for a check that ran; the same data is machine-readable at{" "}
+          If licence, cost or deployment data has not been checked in{" "}
+          {STALE_AFTER_MONTHS} months, the site cannot be published. The same
+          data is available as JSON at{" "}
           <Link
             href="/verification.json"
             className="text-fg underline decoration-border-strong underline-offset-4 transition-colors hover:decoration-accent"

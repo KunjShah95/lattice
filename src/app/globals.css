@@ -1529,3 +1529,147 @@
     display: none;
   }
 }
+
+/* ------------------------------------------------------------------
+   Classic surface: the original paper-and-grid look.
+   Applied only on the landing pages (the home page only) through
+   `html[data-surface="classic"]`, set by `RouteSurface` and by an inline
+   script before first paint. Every other page uses the modern look above.
+   ------------------------------------------------------------------ */
+html[data-surface="classic"] {
+  --bg: #fbfbfa;
+  --bg-elevated: #ffffff;
+  --bg-sunken: #f4f4f2;
+  --fg: #16161a;
+  --fg-muted: #55555f;
+  --fg-subtle: #63636c;
+  --border: #e4e4e0;
+  --border-strong: #d0d0ca;
+  --accent: oklch(0.56 0.19 32);
+  --accent-2: oklch(0.56 0.19 32);
+  --accent-fg: #ffffff;
+  --selection: #f7ddd2;
+  --grid: oklch(0.16 0 0 / 0.045);
+  --font-geist-sans: var(--font-plex-sans);
+  --font-geist-mono: var(--font-plex-mono);
+  --font-instrument: var(--font-plex-serif);
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SF Mono", monospace;
+  --font-serif: var(--font-plex-serif), ui-serif, Georgia, serif;
+  --font-display: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --shadow-ink:
+    0 0 0 1px var(--border),
+    0 1px 1px -0.5px oklch(0.2 0 0 / 0.05),
+    0 3px 3px -1.5px oklch(0.2 0 0 / 0.04),
+    0 6px 6px -3px oklch(0.2 0 0 / 0.035);
+  --shadow-lift:
+    0 0 0 1px var(--border-strong),
+    0 1px 1px -0.5px oklch(0.2 0 0 / 0.06),
+    0 3px 3px -1.5px oklch(0.2 0 0 / 0.05),
+    0 8px 8px -4px oklch(0.2 0 0 / 0.05),
+    0 18px 18px -9px oklch(0.2 0 0 / 0.04);
+}
+
+html.dark[data-surface="classic"] {
+  --bg: #0b0b0c;
+  --bg-elevated: #131316;
+  --bg-sunken: #08080a;
+  --fg: #ededf0;
+  --fg-muted: #b6b6bf;
+  --fg-subtle: #9a9aa4;
+  --border: #232327;
+  --border-strong: #36363c;
+  --accent: oklch(0.72 0.17 34);
+  --accent-2: oklch(0.72 0.17 34);
+  --accent-fg: #0b0b0c;
+  --selection: #4a2418;
+  --grid: oklch(1 0 0 / 0.04);
+  --shadow-ink:
+    0 0 0 1px var(--border),
+    inset 0 1px 0 oklch(1 0 0 / 0.035),
+    0 2px 4px oklch(0 0 0 / 0.3);
+  --shadow-lift:
+    0 0 0 1px var(--border-strong),
+    inset 0 1px 0 oklch(1 0 0 / 0.05),
+    0 6px 12px -4px oklch(0 0 0 / 0.5);
+}
+
+html[data-surface="classic"] body::before {
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Original type scale: serif display, medium weight. */
+html[data-surface="classic"] .t-display {
+  font-family: var(--font-plex-serif), ui-serif, Georgia, serif;
+  font-size: clamp(2.5rem, 5.4vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+html[data-surface="classic"] .t-h1,
+html[data-surface="classic"] .t-h2,
+html[data-surface="classic"] .t-h3 {
+  font-family: var(--font-plex-serif), ui-serif, Georgia, serif;
+  font-weight: 500;
+}
+html[data-surface="classic"] .t-h1 { font-size: clamp(2.1rem, 3.9vw, 2.9rem); line-height: 1.08; letter-spacing: -0.025em; }
+html[data-surface="classic"] .t-h2 { font-size: clamp(1.6rem, 2.5vw, 2rem); line-height: 1.15; letter-spacing: -0.02em; }
+html[data-surface="classic"] .t-h3 { font-size: 1.375rem; line-height: 1.25; letter-spacing: -0.012em; }
+
+/* Original flat header bar. */
+html[data-surface="classic"] header.sticky {
+  padding: env(safe-area-inset-top) 0 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+html[data-surface="classic"] .header-pill {
+  max-width: 64rem;
+  height: 4rem;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding-inline: 1.25rem;
+}
+
+/* Original ink button. */
+html[data-surface="classic"] .btn-glow {
+  background: var(--fg);
+  color: var(--bg);
+  border-radius: var(--r-control);
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.16), 0 0 0 1px var(--fg), 0 4px 8px -2px oklch(0.2 0 0 / 0.18);
+}
+html[data-surface="classic"] .btn-glow:hover {
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.16), 0 0 0 1px var(--fg), 0 10px 18px -6px oklch(0.2 0 0 / 0.3);
+}
+
+/* Original crop marks on hover. */
+html[data-surface="classic"] .crop {
+  --crop: 7px;
+  --crop-inset: -3px;
+  --crop-color: var(--fg-subtle);
+}
+html[data-surface="classic"] .crop::before {
+  inset: calc(var(--crop-inset) - 3px);
+  padding: 0;
+  color: var(--crop-color);
+  -webkit-mask: none;
+  mask: none;
+  background:
+    linear-gradient(currentColor, currentColor) top left / var(--crop) 1px no-repeat,
+    linear-gradient(currentColor, currentColor) top left / 1px var(--crop) no-repeat,
+    linear-gradient(currentColor, currentColor) top right / var(--crop) 1px no-repeat,
+    linear-gradient(currentColor, currentColor) top right / 1px var(--crop) no-repeat,
+    linear-gradient(currentColor, currentColor) bottom left / var(--crop) 1px no-repeat,
+    linear-gradient(currentColor, currentColor) bottom left / 1px var(--crop) no-repeat,
+    linear-gradient(currentColor, currentColor) bottom right / var(--crop) 1px no-repeat,
+    linear-gradient(currentColor, currentColor) bottom right / 1px var(--crop) no-repeat;
+  transition: opacity var(--dur) var(--ease-out), inset var(--dur) var(--ease-out);
+}
+html[data-surface="classic"] .crop:hover::before,
+html[data-surface="classic"] .crop:focus-visible::before {
+  opacity: 1;
+  inset: var(--crop-inset);
+}

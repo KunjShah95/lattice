@@ -22,6 +22,15 @@ export type Correction = {
 
 export const corrections: Correction[] = [
   {
+    "date": "2026-12-09",
+    "title": "copy: plain-language layer descriptions, band labels and home guidance",
+    "hash": "3913fce",
+    "url": "https://github.com/KunjShah95/lattice/commit/3913fcef56cdf7d71eb46f5adade49b9d28a28b0",
+    "touched": [
+      "the index"
+    ]
+  },
+  {
     "date": "2026-11-05",
     "title": "feat: rebuild the site on one type, radius and contrast system",
     "hash": "74159e4",
