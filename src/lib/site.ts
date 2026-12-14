@@ -166,7 +166,6 @@ export const site = {
   ],
   profiles: [
     "https://www.producthunt.com/products/lattice-12",
-    "https://usefulshelf.co/apps/lattice-9fc3de",
     "https://smolrank.com/projects/lattice",
     "https://peerlist.io/kunjshah/project/lattice",
     REPO_URL,

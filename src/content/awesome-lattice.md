@@ -167,7 +167,7 @@ _layer 7 | band control_: 8 entries.
 | Tool | What it is | Skip it when | Licence | Cost |
 | --- | --- | --- | --- | --- |
 | [NeMo Guardrails](https://github.com/NVIDIA/NeMo-Guardrails)<br>[use / skip](https://lattice.kunjshah.in/guardrails-safety/nemo-guardrails) | Programmable rails that constrain conversational flow. | You need deep semantic moderation: it is not a classifier. | Apache-2.0 | free |
-| [Guardrails AI](https://guardrailsai.com)<br>[use / skip](https://lattice.kunjshah.in/guardrails-safety/guardrails-ai) | Validators that check model output against a defined schema. | You need free-form moderation rather than structural checks. | Apache-2.0 | free |
+| [Guardrails AI](https://github.com/guardrails-ai/guardrails)<br>[use / skip](https://lattice.kunjshah.in/guardrails-safety/guardrails-ai) | Validators that check model output against a defined schema. | You need free-form moderation rather than structural checks. | Apache-2.0 | free |
 | [Llama Guard](https://ai.meta.com/llama)<br>[use / skip](https://lattice.kunjshah.in/guardrails-safety/llama-guard) | Safety classifier for prompt and response moderation. | You need domain-specific policy enforcement. | Llama-3.1-Community | free |
 | [Microsoft Presidio](https://microsoft.github.io/presidio)<br>[use / skip](https://lattice.kunjshah.in/guardrails-safety/microsoft-presidio) | PII detection and anonymization for text and images. | Your data is already pseudonymised at source. | MIT | free |
 | [Lakera Guard](https://lakera.ai)<br>[use / skip](https://lattice.kunjshah.in/guardrails-safety/lakera-guard) | Prompt injection and jailbreak detection at the gateway. | Requests cannot leave your network. | proprietary | usage-based |

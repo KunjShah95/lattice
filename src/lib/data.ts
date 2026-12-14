@@ -198,7 +198,7 @@ export const categories: Category[] = [
     role: "layer",
     tools: [
       t("NeMo Guardrails", "github.com/NVIDIA/NeMo-Guardrails", "Programmable rails that constrain conversational flow."),
-      t("Guardrails AI", "guardrailsai.com", "Validators that check model output against a defined schema."),
+      t("Guardrails AI", "github.com/guardrails-ai/guardrails", "Validators that check model output against a defined schema."),
       t("Llama Guard", "ai.meta.com/llama", "Safety classifier for prompt and response moderation."),
       t("Microsoft Presidio", "microsoft.github.io/presidio", "PII detection and anonymization for text and images."),
       t("Lakera Guard", "lakera.ai", "Prompt injection and jailbreak detection at the gateway."),
