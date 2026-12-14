@@ -12,6 +12,7 @@ import { toJsonLd } from "@/lib/jsonld";
 import {
   breadcrumbNode,
   credit,
+  articleNode,
   faqPageJsonLd,
   graph,
   ids,
@@ -148,6 +149,11 @@ export default async function AlternativesPage({
                 },
                 breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
               },
+              articleNode({
+                pageUrl,
+                headline: `${entry.name} alternatives`,
+                description: decision.answer,
+              }),
               breadcrumbNode(pageUrl, [
                 { name: site.name, path: "" },
                 { name: category.title, path: `/${category.slug}` },

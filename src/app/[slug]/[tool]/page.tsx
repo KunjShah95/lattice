@@ -34,6 +34,7 @@ import { toJsonLd } from "@/lib/jsonld";
 import {
   breadcrumbNode,
   credit,
+  articleNode,
   faqPageJsonLd,
   graph,
   ids,
@@ -159,6 +160,11 @@ export default async function ToolPage({ params }: PageProps<"/[slug]/[tool]">) 
                 mainEntity: { "@id": `${pageUrl}#subject` },
                 breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
               },
+              articleNode({
+                pageUrl,
+                headline: `${tool.name}: when to use it, and alternatives`,
+                description: toolDefinition(tool, category),
+              }),
               toolEntityJsonLd(tool, category, pageUrl),
               breadcrumbNode(pageUrl, [
                 { name: site.name, path: "" },

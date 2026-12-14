@@ -7,7 +7,7 @@ import { getToolByName, stackLayers } from "@/lib/data";
 import { AS_OF } from "@/lib/attributes";
 import { site } from "@/lib/site";
 import { toJsonLd } from "@/lib/jsonld";
-import { breadcrumbNode, credit, graph, ids, lowerFirst } from "@/lib/seo";
+import { articleNode, breadcrumbNode, credit, graph, ids, lowerFirst } from "@/lib/seo";
 import { Byline } from "@/components/byline";
 import { PageGuidance } from "@/components/page-guidance";
 import { PAGE_GUIDANCE } from "@/lib/guidance";
@@ -93,6 +93,11 @@ export default async function GlossaryTermPage({
                 mainEntity: { "@id": `${site.url}/glossary/${term.slug}#term` },
                 breadcrumb: { "@id": `${site.url}/glossary/${term.slug}#breadcrumb` },
               },
+              articleNode({
+                pageUrl: `${site.url}/glossary/${term.slug}`,
+                headline: `What is ${lowerFirst(term.term)}?`,
+                description: term.definition,
+              }),
               breadcrumbNode(`${site.url}/glossary/${term.slug}`, [
                 { name: site.name, path: "" },
                 { name: "Glossary", path: "/glossary" },
